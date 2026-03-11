@@ -1,0 +1,8 @@
+Frontmost application: Calculator
+Calculator frontmost: true
+Calculator visible: true
+Window count: 1
+Window names: Calculator
+Display values: ‎7‎×‎8‎56
+Button count: 27
+

@@ -1,0 +1,62 @@
+{
+  "expectations": [
+    {
+      "text": "TextEdit was launched and confirmed running",
+      "passed": true,
+      "evidence": "Transcript Step 5 confirms TextEdit was launched via AppleScript and a new document created ('Document Untitled 2, Font: Helvetica, Size: 12.0'). The evidence/processes.txt file shows PID 24611 for /System/Applications/TextEdit.app/Contents/MacOS/TextEdit, confirming the process was running. evidence/metadata.txt shows frontmost_after_activate=TextEdit and activation_status=ok."
+    },
+    {
+      "text": "Menu interaction was performed via programmatic automation (AppleScript, System Events, or CGEvent)",
+      "passed": true,
+      "evidence": "Transcript Step 7 explicitly states: 'Used System Events to click menu item \"Make Plain Text\" of menu \"Format\" of menu bar 1'. This is programmatic menu automation via System Events (a standard macOS accessibility/automation bridge). The metrics.json lists 'System Events (menu interaction and inspection)' as a control surface used."
+    },
+    {
+      "text": "The Format > Make Plain Text menu item was specifically targeted",
+      "passed": true,
+      "evidence": "Transcript Step 7 states the exact menu path: 'click menu item \"Make Plain Text\" of menu \"Format\" of menu bar 1'. The assertion in Step 8 further confirms the menu item toggled to 'Make Rich Text' after clicking, which is the expected reciprocal toggle behavior for that exact menu item. metrics.json records the menu_toggle assertion with expected='Make Rich Text present in Format menu' and actual=true."
+    },
+    {
+      "text": "The format change was verified through a non-visual check (window title change, AppleScript property, or file attribute) rather than screenshot alone",
+      "passed": true,
+      "evidence": "Three independent non-visual assertions were performed (Transcript Step 8, metrics.json assertions section): (1) Font change from Helvetica to Menlo-Regular via AppleScript document property query; (2) Font size change from 12.0 to 11.0 via AppleScript property query; (3) Menu state toggle from 'Make Plain Text' to 'Make Rich Text' via System Events menu inspection. All three passed. State files initial-state.txt ('Font: Helvetica, Size: 12.0') and post-plaintext-state.txt ('Font: Menlo-Regular, Size: 11.0') persist these non-visual checks to disk."
+    },
+    {
+      "text": "A screenshot was captured as visual evidence",
+      "passed": true,
+      "evidence": "Three valid PNG screenshots were produced: 01-initial-rich-text.png (2,885,479 bytes, 4112x2658), 02-after-plain-text.png (2,885,591 bytes, 4112x2658), and evidence/screenshot.png (2,896,358 bytes, 4112x2658). All verified as valid PNG image data via the 'file' command. The before/after pair provides visual comparison evidence."
+    },
+    {
+      "text": "A clear pass/fail/blocked verdict was reported",
+      "passed": true,
+      "evidence": "verdict.md opens with '# Verdict: PASS' and concludes with a detailed verdict statement: 'PASS -- The Format > Make Plain Text menu interaction completed successfully. The document format changed from Rich Text (Helvetica 12pt) to Plain Text (Menlo-Regular 11pt), confirmed by three independent non-visual assertions and visual evidence.' metrics.json also records 'verdict': 'PASS'."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "total_duration_seconds": 181.0,
+    "duration_ms": 181027,
+    "total_tokens": 26922,
+    "tool_calls_total": 20
+  },
+  "eval_feedback": {
+    "strengths": [
+      "Excellent non-visual verification: three independent assertions (font change, size change, menu toggle) provide robust confirmation that the format change actually occurred, going well beyond what a screenshot could prove.",
+      "Clean before/after state capture: initial-state.txt and post-plaintext-state.txt persist the AppleScript property values to disk, creating an auditable trail.",
+      "Proper use of System Events for menu interaction rather than coordinate-based clicking, making the test resilient to UI layout changes.",
+      "Comprehensive evidence collection including the capture-evidence.sh script output with process info and metadata.",
+      "Well-structured transcript with clear step numbering and a verification inventory table showing the test plan before execution."
+    ],
+    "weaknesses": [
+      "No timing.json was placed inside the outputs/ directory; it was at the parent level. Minor organizational issue.",
+      "The evidence/logs/ and evidence/db/ directories are empty, and evidence/missing.txt is empty. While these may be expected (TextEdit may not produce relevant log or database artifacts), it would be better to note why they are empty.",
+      "No error handling evidence: the transcript mentions handling potential confirmation dialogs but does not show the actual AppleScript code used, making it harder to verify the robustness of the automation.",
+      "The three screenshots are all full-screen captures (4112x2658) rather than window-scoped captures, which could make visual inspection less focused."
+    ],
+    "overall_assessment": "This is a high-quality execution that meets all six expectations. The standout feature is the triple non-visual assertion strategy (font property, size property, menu state toggle), which provides strong programmatic proof that the menu interaction succeeded. The execution used appropriate automation APIs (AppleScript for app control, System Events for menu interaction) and produced comprehensive evidence artifacts. Duration of ~3 minutes and 20 tool calls is reasonable for this level of thoroughness."
+  }
+}

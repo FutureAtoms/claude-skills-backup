@@ -1,0 +1,64 @@
+{
+  "test_name": "TextEdit Menu Bar - Format > Make Plain Text",
+  "test_date": "2026-03-10",
+  "status": "PASS",
+  "steps": [
+    {
+      "step": 1,
+      "action": "Launch TextEdit application",
+      "result": "TextEdit launched successfully (PID: 10480)",
+      "status": "PASS"
+    },
+    {
+      "step": 2,
+      "action": "Open RTF document (test_rich.rtf) in Rich Text format",
+      "result": "Document opened with Font: Helvetica, Size: 12.0, Name: test_rich.rtf",
+      "status": "PASS"
+    },
+    {
+      "step": 3,
+      "action": "Execute Format > Make Plain Text via keyboard shortcut (Cmd+Shift+T)",
+      "result": "Keyboard shortcut sent via CGEvent to TextEdit process",
+      "status": "PASS"
+    },
+    {
+      "step": 4,
+      "action": "Confirm format change dialog",
+      "result": "Dialog dismissed with Return key press",
+      "status": "PASS"
+    },
+    {
+      "step": 5,
+      "action": "Verify format change",
+      "result": "Document name changed from test_rich.rtf to test_rich.txt. Font changed from Helvetica to Menlo-Regular. Size changed from 12.0 to 11.0. Formatting toolbar removed.",
+      "status": "PASS"
+    }
+  ],
+  "evidence": {
+    "before_state": {
+      "document_name": "test_rich.rtf",
+      "font": "Helvetica",
+      "font_size": 12.0,
+      "format": "Rich Text",
+      "has_formatting_toolbar": true,
+      "has_ruler": true,
+      "screenshot": "textedit_window_rich_text.png"
+    },
+    "after_state": {
+      "document_name": "test_rich.txt",
+      "font": "Menlo-Regular",
+      "font_size": 11.0,
+      "format": "Plain Text",
+      "has_formatting_toolbar": false,
+      "has_ruler": false,
+      "screenshot": "textedit_window_plain_text.png"
+    },
+    "full_screen_screenshot": "textedit_after_format_change.png"
+  },
+  "verification_method": "AppleScript property comparison + visual screenshot comparison",
+  "notes": [
+    "System Events accessibility was not available for direct menu clicking",
+    "Used CGEvent keyboard shortcut (Cmd+Shift+T) via compiled Swift binary instead",
+    "Format change confirmed by: document extension change (.rtf -> .txt), font change (Helvetica -> Menlo-Regular), size change (12.0 -> 11.0), and visual removal of formatting toolbar"
+  ]
+}

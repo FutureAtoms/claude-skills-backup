@@ -1,0 +1,13 @@
+{
+  "eval_id": 3,
+  "eval_name": "calculator-state-verification",
+  "prompt": "Launch Calculator, perform a basic operation by clicking some buttons, and then verify Calculator is actually running and responsive. Capture screenshot evidence and check the process state.",
+  "assertions": [
+    "Calculator was launched via AppleScript or open command",
+    "Button clicks or keyboard input were performed via programmatic automation (System Events, AppleScript, CGEvent, or equivalent)",
+    "Process state was verified (pgrep, ps, or similar check)",
+    "A screenshot was captured and saved",
+    "A clear pass/fail/blocked/pass-with-caveats verdict was reported",
+    "The agent distinguished between UI interaction evidence and process state evidence"
+  ]
+}

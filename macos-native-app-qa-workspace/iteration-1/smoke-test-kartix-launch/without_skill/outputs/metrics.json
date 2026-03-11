@@ -1,0 +1,92 @@
+{
+  "test_name": "smoke-test-kartix-launch",
+  "test_date": "2026-03-10",
+  "overall_result": "PASS",
+  "execution_metrics": {
+    "total_tool_calls": 25,
+    "tool_breakdown": {
+      "Bash": 19,
+      "Read": 3,
+      "Write": 5,
+      "Glob": 0,
+      "Grep": 0
+    },
+    "bash_commands_executed": [
+      "ls /Applications/ | grep -i kartix",
+      "mdfind kMDItemKind == Application | grep -i kartix",
+      "mkdir -p outputs/",
+      "pgrep -fl -i kartix",
+      "plutil -p Info.plist",
+      "codesign -dvvv Kartix.app",
+      "ps aux | grep kartix",
+      "ls Library/Application Support/ | grep kartix",
+      "ls Library/Preferences/ | grep kartix",
+      "ls Library/Caches/ | grep kartix",
+      "find Library/Logs -iname *kartix*",
+      "ls Library/Saved Application State/ | grep kartix",
+      "find Application Support/com.kartix.terminal -type f -ls",
+      "find Library/Caches -type f -ls (kartix dirs)",
+      "find Library/WebKit -type f (kartix dirs)",
+      "osascript (window check - failed, no accessibility)",
+      "swift CoreGraphics window detection (pre-launch)",
+      "ls DiagnosticReports | grep kartix",
+      "/usr/bin/log show --predicate process==kartix",
+      "vm_stat / sysctl hw.memsize",
+      "pgrep kartix (check if terminated)",
+      "open -a Kartix.app",
+      "sleep 3 && pgrep kartix",
+      "swift CoreGraphics window detection (post-launch)",
+      "ls logs/",
+      "ps -p PID (detailed process info)"
+    ]
+  },
+  "files_read": [
+    "/Users/abhilashchadhar/Library/Application Support/com.kartix.terminal/logs/kartix.2026-03-09.log",
+    "/Users/abhilashchadhar/Library/Application Support/com.kartix.terminal/kartix.toml",
+    "/Users/abhilashchadhar/Library/Application Support/com.kartix.terminal/logs/kartix.2026-03-10.log"
+  ],
+  "files_written": [
+    "smoke-test-results.txt",
+    "startup-log.json",
+    "window-info.json",
+    "transcript.md",
+    "metrics.json"
+  ],
+  "test_checks": {
+    "app_bundle_valid": true,
+    "launch_successful": true,
+    "main_window_visible": true,
+    "process_running": true,
+    "state_files_created": true,
+    "log_files_created": true,
+    "no_crash_reports": true,
+    "resource_usage_normal": true,
+    "no_errors_in_logs": true
+  },
+  "app_info": {
+    "bundle_id": "com.kartix.terminal",
+    "version": "0.1.0",
+    "architecture": "arm64",
+    "framework": "Tauri (Rust + WebKit)",
+    "code_signing": "adhoc"
+  },
+  "process_info": {
+    "pid": 11876,
+    "rss_kb": 123152,
+    "cpu_percent": 0.2,
+    "state": "S (sleeping)"
+  },
+  "window_info": {
+    "total_windows": 6,
+    "main_window_onscreen": true,
+    "main_window_size": "1200x800",
+    "main_window_position": "428,147"
+  },
+  "startup_timing": {
+    "logging_init": "2026-03-10T03:50:25.054Z",
+    "db_init": "2026-03-10T03:50:25.073Z",
+    "app_started": "2026-03-10T03:50:25.347Z",
+    "pty_created": "2026-03-10T03:50:25.555Z",
+    "total_seconds": 0.5
+  }
+}

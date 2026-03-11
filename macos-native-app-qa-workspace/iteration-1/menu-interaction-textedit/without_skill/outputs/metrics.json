@@ -1,0 +1,81 @@
+{
+  "test_name": "TextEdit Menu Bar - Format > Make Plain Text",
+  "test_date": "2026-03-10",
+  "overall_result": "PASS",
+  "execution_metrics": {
+    "total_tool_calls": 35,
+    "tool_call_breakdown": {
+      "bash": 28,
+      "read": 3,
+      "write": 2,
+      "glob": 0,
+      "grep": 0
+    },
+    "approaches_attempted": {
+      "applescript_system_events": {
+        "attempted": true,
+        "succeeded": false,
+        "reason": "osascript not allowed assistive access"
+      },
+      "javascript_for_automation": {
+        "attempted": true,
+        "succeeded": false,
+        "reason": "osascript not allowed assistive access"
+      },
+      "python_nsapplescript": {
+        "attempted": true,
+        "succeeded": false,
+        "reason": "Python not allowed assistive access"
+      },
+      "swift_axuielement": {
+        "attempted": true,
+        "succeeded": false,
+        "reason": "AX API disabled (error -25211)"
+      },
+      "swift_cgevent_keyboard_shortcut": {
+        "attempted": true,
+        "succeeded": true,
+        "reason": "CGEvent can post keyboard events to specific PIDs"
+      },
+      "python_quartz_screenshot": {
+        "attempted": true,
+        "succeeded": true,
+        "reason": "CGWindowListCreateImage works without accessibility"
+      }
+    },
+    "technologies_used": [
+      "AppleScript (osascript) - document management and property verification",
+      "Swift (swiftc) - compiled binary for CGEvent keyboard shortcut delivery",
+      "Python (PyObjC/Quartz) - screenshot capture via CGWindowListCreateImage",
+      "Python (Quartz) - window list inspection via CGWindowListCopyWindowInfo"
+    ]
+  },
+  "verification_evidence": {
+    "document_name_change": {
+      "before": "test_rich.rtf",
+      "after": "test_rich.txt",
+      "verified": true
+    },
+    "font_change": {
+      "before": "Helvetica",
+      "after": "Menlo-Regular",
+      "verified": true
+    },
+    "font_size_change": {
+      "before": 12.0,
+      "after": 11.0,
+      "verified": true
+    },
+    "formatting_toolbar_removed": {
+      "before": true,
+      "after": false,
+      "verified": true,
+      "method": "visual screenshot comparison"
+    },
+    "screenshots_captured": [
+      "textedit_window_rich_text.png",
+      "textedit_window_plain_text.png",
+      "textedit_after_format_change.png"
+    ]
+  }
+}

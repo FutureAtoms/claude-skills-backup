@@ -1,0 +1,61 @@
+{
+  "task": "Calculator State Verification",
+  "timestamp": "2026-03-10T05:13:00Z",
+  "verdict": "PASS",
+  "tool_calls": {
+    "Read": 5,
+    "Bash": 14,
+    "Write": 4,
+    "Glob": 0,
+    "Grep": 0,
+    "Edit": 0
+  },
+  "bash_breakdown": {
+    "osascript": 8,
+    "screencapture": 4,
+    "pgrep": 3,
+    "ps": 2,
+    "mkdir": 1,
+    "sdef": 1,
+    "sleep": 1,
+    "command_v_checks": 2
+  },
+  "screenshots_captured": 4,
+  "artifacts_generated": [
+    "01-calculator-launched.png",
+    "02-calculator-result-2plus3.png",
+    "03-calculator-result-7times8.png",
+    "04-calculator-final-frontmost.png",
+    "process-state.txt",
+    "ui-state.txt",
+    "verdict.txt",
+    "transcript.md",
+    "metrics.json"
+  ],
+  "scenarios": [
+    {
+      "name": "Launch Calculator",
+      "status": "PASS",
+      "action": "AppleScript activate",
+      "assertion": "pgrep confirmed PID 10513"
+    },
+    {
+      "name": "Perform basic operation (2+3=5)",
+      "status": "PASS",
+      "action": "Keyboard input via System Events",
+      "assertion": "Display read as '5' via static text element"
+    },
+    {
+      "name": "Verify running and responsive",
+      "status": "PASS",
+      "action": "Second operation (7*8=56) + process/UI checks",
+      "assertion": "PID stable, frontmost=true, display=56, 27 buttons in UI"
+    }
+  ],
+  "permissions": {
+    "accessibility": "ok",
+    "screen_recording": "ok"
+  },
+  "control_surface": "System Events keyboard input (no AppleScript dictionary available)",
+  "assertion_sources": ["process state (pgrep/ps)", "UI element values (System Events static text)", "UI accessibility tree (window/button counts)"]
+}

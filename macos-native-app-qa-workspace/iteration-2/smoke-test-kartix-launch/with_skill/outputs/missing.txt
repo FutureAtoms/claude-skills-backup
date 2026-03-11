@@ -1,0 +1,3 @@
+frontmost_mismatch=expected:Kartix actual:kartix (after 3 attempts)
+raw_log_copy_warning=/Users/abhilashchadhar/Library/Application Support/com.kartix.terminal/logs/kartix.2026-03-10.log
+raw_db_copy_warning=/Users/abhilashchadhar/Library/Application Support/com.kartix.terminal/kartix.db

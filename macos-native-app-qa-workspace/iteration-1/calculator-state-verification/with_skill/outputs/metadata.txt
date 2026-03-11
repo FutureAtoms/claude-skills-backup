@@ -1,0 +1,13 @@
+timestamp=2026-03-10T03:53:14Z
+app_name=Calculator
+frontmost_app=Calculator
+screenshot_scope=full-screen
+screenshot_note=Screen Recording permission blocked - screenshot shows wallpaper only, not window contents
+cwd=/Users/abhilashchadhar/uncloud/taurminal
+notes=Calculator launched, 5+3=8 operation performed via CGEvents keystrokes, process state verified
+assertion_1=process_running=PASS (PID 10513)
+assertion_2=frontmost_after_activate=PASS (Calculator is frontmost)
+assertion_3=activate_responsive=PASS (Calculator responds to AppleScript activate)
+assertion_4=window_onscreen=PASS (CGWindowList confirms window on screen, alpha=1.0)
+assertion_5=cgwindow_bounds=230x408 at (1245,839)
+assertion_6=cgevents_keyboard=PASS (keystroke simulation succeeded)

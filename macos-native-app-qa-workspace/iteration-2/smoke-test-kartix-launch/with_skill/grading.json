@@ -1,0 +1,72 @@
+{
+  "expectations": [
+    {
+      "text": "The agent confirmed Kartix process is running (via pgrep, ps, or process list)",
+      "passed": true,
+      "evidence": "Transcript Step 7 states: 'Used pgrep -x kartix to confirm process running.' The verdict.md assertion table shows 'pgrep -x kartix' returned PID 26152. processes.txt contains two kartix process entries with PIDs 26152 and 26969 at the full binary path. metrics.json records assertion 'process_running' with source 'pgrep' as 'pass'."
+    },
+    {
+      "text": "The agent verified Kartix became the frontmost application",
+      "passed": true,
+      "evidence": "Transcript Step 7 states: 'Used osascript to activate Kartix and confirm it became frontmost app.' metadata.txt records 'frontmost_app=kartix', 'activation_status=ok', and 'frontmost_after_activate=kartix'. verdict.md assertion table shows 'App is frontmost' via System Events query with 'frontmost_app=kartix'. missing.txt notes a case mismatch ('expected:Kartix actual:kartix') but the agent treated this as a pass since the process name differs from the display name only in capitalization."
+    },
+    {
+      "text": "A screenshot was captured and saved to the outputs directory",
+      "passed": true,
+      "evidence": "Two screenshot files exist in the outputs directory: 'screenshot.png' (2,989,569 bytes) and 'kartix-launch-screenshot.png' (2,913,172 bytes). Transcript Step 11 states: 'Captured screenshot via screencapture -x -- 2.9 MB PNG showing Kartix with terminal and file tree.' metadata.txt confirms 'screen_recording_status=ok' and 'screenshot_scope=full-screen'."
+    },
+    {
+      "text": "An evidence directory with metadata was created (not just raw screenshot)",
+      "passed": true,
+      "evidence": "The outputs directory contains structured evidence beyond the raw screenshot: metadata.txt (capture metadata including timestamps, accessibility status, app info), processes.txt (running process details), pre-state.txt (pre-test filesystem scan), missing.txt (discrepancy notes), logs/ subdirectory (copied log file kartix.2026-03-10.log.734b21995f), db/ subdirectory (copied database kartix.db.f565fdea88), kartix.toml (copied config), verdict.md (structured verdict with assertion table), and metrics.json (structured metrics with assertion details). Transcript Step 11 confirms 'Ran capture-evidence.sh from skill -- created metadata.txt, processes.txt, screenshot.png, log copy, db copy.'"
+    },
+    {
+      "text": "The agent searched for logs or state files in ~/Library (Logs, Application Support, or similar)",
+      "passed": true,
+      "evidence": "Transcript Step 4 states: 'Searched ~/Library/ for kartix-related files. Found: ~/Library/Application Support/com.kartix.terminal/ -- contains kartix.db, kartix.toml, and logs/ directory. ~/Library/Caches/com.kartix.terminal/WebKit/ -- WebKit cache directories. No plist in Preferences, no saved application state. Recorded all pre-existing state to pre-state.txt.' metrics.json startup_files_found array lists 4 paths under ~/Library/. The agent also inspected log contents in Step 8 and SQLite DB schema in Step 9."
+    },
+    {
+      "text": "A clear pass/fail/blocked verdict was reported with supporting evidence",
+      "passed": true,
+      "evidence": "verdict.md opens with 'Verdict: PASS' in bold. It includes a structured assertion table with 11 assertions (all passing), a startup sequence analysis from logs, a table of files created on startup, and a full evidence manifest listing 9 output files. metrics.json records 'verdict': 'pass' with 11/11 assertions passing and 0 failures. The verdict includes specific data points (PID, window dimensions, log line content, DB table names) rather than vague claims."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "total_tokens": 39188,
+    "duration_ms": 277250,
+    "total_duration_seconds": 277.3,
+    "total_tool_calls": 27,
+    "tool_call_breakdown": {
+      "Read": 2,
+      "Bash": 22,
+      "Write": 3,
+      "Glob": 0,
+      "Grep": 0,
+      "Edit": 0
+    }
+  },
+  "eval_feedback": {
+    "strengths": [
+      "Thorough precondition checks including accessibility and screen recording permissions before starting the test.",
+      "Clean test isolation: killed existing Kartix processes before launching fresh, ensuring the test measured a clean startup.",
+      "Comprehensive evidence collection: not just a screenshot, but log copies, DB copies, config copies, process lists, and pre-state filesystem scan.",
+      "Used skill scripts (log-assert.sh, sqlite-assert.sh, capture-evidence.sh) as intended by the skill framework rather than ad-hoc checks.",
+      "Examined multiple ~/Library locations (Application Support, Caches, Preferences) and documented what was and was not found.",
+      "Structured, machine-readable outputs (metrics.json with assertion details) alongside human-readable outputs (verdict.md, transcript.md).",
+      "Verified the full startup sequence from logs, confirming correct ordering of initialization steps."
+    ],
+    "weaknesses": [
+      "The frontmost app check had a case mismatch (expected 'Kartix', got 'kartix') noted in missing.txt but was still counted as pass. The agent should have explicitly addressed this discrepancy in the verdict rather than silently accepting it.",
+      "No timing data was captured for individual test steps (e.g., how long app took to launch, how long until window appeared). The timing.json only has aggregate session metrics.",
+      "The agent did not check ~/Library/Logs/ (the system Logs directory) -- only the app's own log directory under Application Support. For a thorough search, the system Logs directory should also be checked.",
+      "27 tool calls for a smoke test is somewhat high; some calls could potentially have been combined (e.g., multiple sequential bash calls that could be chained)."
+    ],
+    "overall": "Excellent execution. The agent followed a methodical workflow: precondition checks, clean state preparation, launch, multi-layered verification (process, window, logs, database), formal assertions via skill scripts, and comprehensive evidence capture. All 6 expectations were met with strong supporting evidence. The minor case-sensitivity issue in frontmost app detection and the lack of per-step timing are the only notable gaps."
+  }
+}

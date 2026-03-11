@@ -1,0 +1,60 @@
+{
+  "task": "TextEdit Format > Make Plain Text menu interaction test",
+  "verdict": "pass",
+  "timestamp": "2026-03-10T04:48:00Z",
+  "tool_call_counts": {
+    "bash": 24,
+    "read": 5,
+    "write": 3,
+    "edit": 0,
+    "glob": 0,
+    "grep": 0
+  },
+  "total_tool_calls": 32,
+  "applescript_calls": 14,
+  "swift_compilations": 4,
+  "screenshots_captured": 4,
+  "screenshots_failed": 2,
+  "screenshots_succeeded": 2,
+  "assertions": {
+    "file_format_before": {
+      "expected": "Rich Text Format",
+      "actual": "Rich Text Format data, version 1, ANSI, code page 1252",
+      "passed": true
+    },
+    "file_format_after": {
+      "expected": "ASCII text / plain text",
+      "actual": "ASCII text, with no line terminators",
+      "passed": true
+    },
+    "menu_state_after": {
+      "expected": "Make Rich Text (inverse label confirms plain text)",
+      "actual": "Make Rich Text",
+      "passed": true
+    }
+  },
+  "blockers_encountered": [
+    "osascript assistive access blocked for System Events UI scripting",
+    "Initial screencapture calls failed with 'could not create image from display'",
+    "TextEdit AppleScript dictionary lacks format property"
+  ],
+  "workarounds_used": [
+    "CGEvent via Swift for keyboard shortcut delivery",
+    "AXUIElement via Swift for menu state inspection",
+    "File format detection via 'file' command as format assertion"
+  ],
+  "evidence_files": [
+    "format-test.rtf",
+    "format-test-after.txt",
+    "test-before-change.rtf",
+    "assertion-evidence.txt",
+    "verdict.txt",
+    "transcript.md",
+    "screenshot-final.png",
+    "screenshot-textedit-plain.png",
+    "evidence/screenshot.png",
+    "evidence/metadata.txt",
+    "evidence/processes.txt",
+    "evidence/missing.txt"
+  ]
+}

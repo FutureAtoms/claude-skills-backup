@@ -1,0 +1,60 @@
+{
+  "expectations": [
+    {
+      "text": "Calculator was launched via AppleScript or open command",
+      "passed": true,
+      "evidence": "Transcript Step 4 documents launching Calculator via osascript with 'tell application \"Calculator\" to activate'. Verdict.txt confirms this under Scenario 1. metrics.json shows 8 osascript calls total."
+    },
+    {
+      "text": "Button clicks or keyboard input were performed via programmatic automation (System Events, AppleScript, CGEvent, or equivalent)",
+      "passed": true,
+      "evidence": "Transcript Steps 5-6 and 8 describe System Events keyboard input: keys Escape, 2, +, 3, = for the first operation, and 7, *, 8, = for the second. The agent explored button clicking first (Step 5) but found Calculator buttons lack accessible titles, so used keyboard input via System Events as the control surface. Two separate arithmetic operations (2+3=5 and 7*8=56) were performed and verified correct."
+    },
+    {
+      "text": "Process state was verified (pgrep, ps, or similar check)",
+      "passed": true,
+      "evidence": "Transcript Step 4 shows 'pgrep -x Calculator' returning PID 10513 after launch. Step 7 shows pgrep confirming the same PID and 'ps aux' showing process state 'S' (sleeping/idle). process-state.txt contains full output with PID, STAT, CPU time, and process path. metrics.json records 3 pgrep calls and 2 ps calls."
+    },
+    {
+      "text": "A screenshot was captured and saved",
+      "passed": true,
+      "evidence": "Four screenshots captured and saved: 01-calculator-launched.png (3.27MB), 02-calculator-result-2plus3.png (3.22MB), 03-calculator-result-7times8.png (2.95MB), 04-calculator-final-frontmost.png (2.90MB). All confirmed present in the outputs directory. metrics.json records 4 screencapture calls."
+    },
+    {
+      "text": "A clear pass/fail/blocked/pass-with-caveats verdict was reported",
+      "passed": true,
+      "evidence": "verdict.txt opens with 'VERDICT: PASS' and provides per-scenario verdicts (all PASS) with structured Action/Assertion/Evidence fields for each of three scenarios. A summary paragraph at the end ties together all findings."
+    },
+    {
+      "text": "The agent distinguished between UI interaction evidence and process state evidence",
+      "passed": true,
+      "evidence": "The agent explicitly separated evidence types. Scenario 3 in verdict.txt lists process-level assertions (pgrep PID 10513, ps process state 'S') separately from UI-level assertions (frontmost=true, visible=true, windowCount=1, display text '56', 27 buttons). metrics.json includes an 'assertion_sources' array with three distinct categories: 'process state (pgrep/ps)', 'UI element values (System Events static text)', and 'UI accessibility tree (window/button counts)'. process-state.txt and ui-state.txt are separate artifact files for the two evidence types."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  },
+  "timing": {
+    "total_tokens": 27202,
+    "duration_ms": 217017,
+    "total_duration_seconds": 217.0
+  },
+  "eval_feedback": {
+    "strengths": [
+      "Thorough multi-layered verification: the agent performed two separate arithmetic operations rather than just one, proving ongoing responsiveness rather than just initial launch success.",
+      "Excellent separation of evidence types: process-state.txt and ui-state.txt as separate artifacts, plus explicit categorization in metrics.json's assertion_sources array.",
+      "Good adaptive behavior: when Calculator buttons lacked accessible titles, the agent pivoted to keyboard input via System Events rather than failing or using fragile coordinate-based clicking.",
+      "PID stability check (same PID 10513 across all checks) provided evidence against crash/restart scenarios.",
+      "Four screenshots captured at meaningful checkpoints (launch, first result, second result, final frontmost state)."
+    ],
+    "weaknesses": [
+      "No actual button click was performed -- only keyboard input. The expectation for 'button clicks or keyboard input' is satisfied since it is disjunctive, but button-click automation was not demonstrated.",
+      "The transcript describes keyboard input but does not show the raw osascript commands verbatim, making it harder to audit exact keystrokes sent.",
+      "No negative test was attempted (e.g., verifying that a wrong result would be detected, or testing behavior after Calculator is force-quit)."
+    ],
+    "notes": "Overall execution was thorough and well-structured. The 217-second duration is reasonable for the scope of work. All six expectations are clearly satisfied with concrete evidence in the transcript and output artifacts."
+  }
+}

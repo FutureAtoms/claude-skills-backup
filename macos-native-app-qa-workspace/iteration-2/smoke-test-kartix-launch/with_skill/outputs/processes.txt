@@ -1,0 +1,2 @@
+26152 /Users/abhilashchadhar/uncloud/taurminal/src-tauri/target/debug/bundle/macos/Kartix.app/Contents/MacOS/kartix
+26969 /Users/abhilashchadhar/uncloud/taurminal/src-tauri/target/debug/bundle/macos/Kartix.app/Contents/MacOS/kartix

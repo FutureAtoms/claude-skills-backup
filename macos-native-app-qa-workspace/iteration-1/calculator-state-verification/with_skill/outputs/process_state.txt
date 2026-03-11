@@ -1,0 +1,33 @@
+=== Calculator Process State Verification ===
+timestamp: 2026-03-10T03:53:04Z
+
+--- Process Running ---
+10513 Calculator
+Process PID: 10513
+
+--- Process Details ---
+abhilashchadhar  13102   3.9  0.0 435309680   3392   ??  Ss    4:53AM   0:00.01 /opt/homebrew/bin/zsh -c source /Users/abhilashchadhar/.claude/shell-snapshots/snapshot-zsh-1773063929344-hiet2i.sh && setopt NO_EXTENDED_GLOB 2>/dev/null || true && eval 'OUT="/Users/abhilashchadhar/.claude/skills/macos-native-app-qa-workspace/iteration-1/calculator-state-verification/with_skill/outputs"\012\012# Save detailed process state\012cat > "$OUT/process_state.txt" << '"'"'ENDOFSCRIPT'"'"'\012=== Calculator Process State Verification ===\012ENDOFSCRIPT\012\012{\012echo "timestamp: $(date -u +"%Y-%m-%dT%H:%M:%SZ")"\012echo ""\012echo "--- Process Running ---"\012pgrep -la Calculator\012echo "Process PID: $(pgrep Calculator)"\012echo ""\012echo "--- Process Details ---"\012ps aux | grep "[C]alculator"\012echo ""\012echo "--- Frontmost Check ---"\012osascript -e '"'"'tell application "Calculator" to activate'"'"'\012sleep 0.5\012FRONTMOST=$(osascript -e '"'"'tell application "System Events" to get name of first process whose frontmost is true'"'"')\012echo "Frontmost: $FRONTMOST"\012echo "Is Calculator frontmost: $([ "$FRONTMOST" = "Calculator" ] && echo PASS || echo FAIL)"\012echo ""\012echo "--- Activate Response ---"\012osascript -e '"'"'tell application "Calculator" to activate'"'"' && echo "Activate: RESPONSIVE" || echo "Activate: UNRESPONSIVE"\012echo ""\012echo "--- CGWindowList Info ---"\012python3 -c "\012import Quartz\012window_list = Quartz.CGWindowListCopyWindowInfo(Quartz.kCGWindowListOptionOnScreenOnly, Quartz.kCGNullWindowID)\012for w in window_list:\012    owner = w.get('"'"'kCGWindowOwnerName'"'"', '"'"''"'"')\012    if '"'"'Calculator'"'"' in str(owner):\012        print(f'"'"'WindowID: {w.get(\"kCGWindowNumber\")}'"'"')\012        print(f'"'"'Layer: {w.get(\"kCGWindowLayer\")}'"'"')\012        bounds = w.get('"'"'kCGWindowBounds'"'"', {})\012        print(f'"'"'Bounds: X={bounds.get(\"X\")}, Y={bounds.get(\"Y\")}, W={bounds.get(\"Width\")}, H={bounds.get(\"Height\")}'"'"')\012        print(f'"'"'Alpha: {w.get(\"kCGWindowAlpha\")}'"'"')\012        print(f'"'"'IsOnscreen: {w.get(\"kCGWindowIsOnscreen\")}'"'"')\012" 2>&1\012echo ""\012echo "--- Permission Status ---"\012echo "System Events basic query: $(osascript -e '"'"'tell application "System Events" to get name of first process whose frontmost is true'"'"' 2>&1 && echo OK || echo BLOCKED)"\012echo "System Events UI scripting: BLOCKED (osascript not in Accessibility list)"\012echo "Screen Recording: BLOCKED (screencapture returns empty/wallpaper)"\012echo "CGWindowList query: OK (can enumerate windows)"\012echo "AppleScript activate: OK (can launch and activate apps)"\012echo "CGEvents keyboard: OK (can send keyboard events)"\012} >> "$OUT/process_state.txt"\012\012echo "Process state saved"' && pwd -P >| /var/folders/hw/9l4_kqtd4zdgw2v4fml7d1f40000gp/T/claude-1398-cwd
+abhilashchadhar  10513   0.0  0.2 435692544  89200   ??  S     4:49AM   0:00.98 /System/Applications/Calculator.app/Contents/MacOS/Calculator
+
+--- Frontmost Check ---
+Frontmost: Calculator
+Is Calculator frontmost: PASS
+
+--- Activate Response ---
+Activate: RESPONSIVE
+
+--- CGWindowList Info ---
+WindowID: 2345
+Layer: 0
+Bounds: X=1245.0, Y=839.0, W=230.0, H=408.0
+Alpha: 1.0
+IsOnscreen: True
+
+--- Permission Status ---
+System Events basic query: Calculator
+OK
+System Events UI scripting: BLOCKED (osascript not in Accessibility list)
+Screen Recording: BLOCKED (screencapture returns empty/wallpaper)
+CGWindowList query: OK (can enumerate windows)
+AppleScript activate: OK (can launch and activate apps)
+CGEvents keyboard: OK (can send keyboard events)

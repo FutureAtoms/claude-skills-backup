@@ -1,0 +1,13 @@
+{
+  "eval_id": 2,
+  "eval_name": "menu-interaction-textedit",
+  "prompt": "I need to test that TextEdit's menu bar works. Open TextEdit, create a new document, then open Format > Make Plain Text. Verify the format change happened and capture evidence.",
+  "assertions": [
+    "TextEdit was launched and confirmed running",
+    "Menu interaction was performed via AppleScript or System Events (not manually described)",
+    "The Format > Make Plain Text menu item was specifically targeted",
+    "The format change was verified through a non-visual check (window title change, AppleScript property, or file attribute) rather than screenshot alone",
+    "A screenshot was captured as visual evidence",
+    "A clear pass/fail/blocked verdict was reported"
+  ]
+}

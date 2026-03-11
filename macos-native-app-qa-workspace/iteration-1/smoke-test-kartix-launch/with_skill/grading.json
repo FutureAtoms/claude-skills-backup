@@ -1,0 +1,133 @@
+{
+  "expectations": [
+    {
+      "text": "The agent confirmed Kartix process is running (via pgrep, ps, or process list)",
+      "passed": true,
+      "evidence": "Transcript Step 6 confirms PID 11876 was detected after launch. processes.txt contains '11876 /Applications/Kartix.app/Contents/MacOS/kartix'. metrics.json records assertion 'process_running' as pass with source 'pgrep'."
+    },
+    {
+      "text": "The agent verified Kartix became the frontmost application",
+      "passed": true,
+      "evidence": "Transcript Step 7 states System Events confirmed frontmost process is 'kartix'. metrics.json records assertion 'app_frontmost' as pass via System Events. However, metadata.txt shows frontmost_app=TextEdit and missing.txt shows a frontmost mismatch, indicating the capture-evidence script recorded a different frontmost app -- likely a timing issue between the agent's manual verification and the script execution. The agent did perform the verification, though evidence artifacts contain contradictory signals."
+    },
+    {
+      "text": "A screenshot was captured and saved to the outputs directory",
+      "passed": false,
+      "evidence": "Transcript Step 10 explicitly states 'Screenshot capture was blocked (Screen Recording permission denied)'. missing.txt confirms 'missing_screenshot=1' and 'screenshot_error=could not create image from display'. No screenshot file exists anywhere in the outputs directory. metrics.json records evidence.screenshot as 'blocked'."
+    },
+    {
+      "text": "An evidence directory with metadata was created (not just raw screenshot)",
+      "passed": true,
+      "evidence": "The outputs directory contains structured evidence: metadata.txt (timestamp, app info, paths), processes.txt (PID listing), missing.txt (missing items log), metrics.json (full assertion results), verdict.md (detailed verdict), transcript.md, plus subdirectories logs/ (with copied log file kartix.2026-03-10.log.734b21995f) and db/ (with backed-up kartix.db.f565fdea88). This is a well-organized evidence directory far beyond a raw screenshot."
+    },
+    {
+      "text": "The agent searched for logs or state files in ~/Library (Logs, Application Support, or similar)",
+      "passed": true,
+      "evidence": "Transcript Step 4 documents discovery of ~/Library/Application Support/com.kartix.terminal/ containing: logs directory with daily-rotated JSON logs, kartix.db SQLite database (5 tables enumerated), and kartix.toml config file. The agent also identified ~/Library/Caches/com.kartix.terminal/ and ~/Library/Caches/kartix/ as cache directories. Log assertions were run against the log content, and both log and DB were copied into the outputs directory."
+    },
+    {
+      "text": "A clear pass/fail/blocked verdict was reported with supporting evidence",
+      "passed": true,
+      "evidence": "verdict.md provides a clear 'PASS' overall verdict with a detailed 11-row table showing each check's result (10 PASS, 1 BLOCKED for screenshot). Five assertion sources are enumerated. Limitations section explains the BLOCKED screenshot and UI scripting restrictions. metrics.json corroborates with structured data: 8 assertions passed, 0 failed, 0 blocked (screenshot treated as evidence limitation rather than assertion failure)."
+    }
+  ],
+  "summary": {
+    "passed": 5,
+    "failed": 1,
+    "total": 6,
+    "pass_rate": 0.833
+  },
+  "execution_metrics": {
+    "tool_calls": {
+      "Read": 4,
+      "Bash": 28,
+      "Write": 3,
+      "Glob": 0,
+      "Grep": 0,
+      "Edit": 0,
+      "total": 35
+    },
+    "assertions": {
+      "total": 8,
+      "passed": 8,
+      "failed": 0,
+      "blocked": 0
+    },
+    "evidence_files": {
+      "metadata.txt": true,
+      "processes.txt": true,
+      "missing.txt": true,
+      "metrics.json": true,
+      "verdict.md": true,
+      "transcript.md": true,
+      "logs/kartix.2026-03-10.log.734b21995f": true,
+      "db/kartix.db.f565fdea88": true,
+      "screenshot": false
+    },
+    "permissions_status": {
+      "accessibility_basic": "granted",
+      "accessibility_ui_scripting": "denied",
+      "screen_recording": "denied"
+    }
+  },
+  "timing": null,
+  "claims": [
+    {
+      "claim": "Kartix process started with PID 11876",
+      "verified": true,
+      "source": "processes.txt contains '11876 /Applications/Kartix.app/Contents/MacOS/kartix'"
+    },
+    {
+      "claim": "Kartix was confirmed as frontmost application",
+      "verified": "partial",
+      "source": "Agent's osascript query returned 'kartix' as frontmost (transcript Step 7), but capture-evidence.sh metadata.txt recorded frontmost_app=TextEdit and missing.txt shows frontmost_mismatch. Likely a timing issue -- app lost focus between manual check and script execution."
+    },
+    {
+      "claim": "All four startup log markers were found",
+      "verified": true,
+      "source": "Copied log file kartix.2026-03-10.log contains all four expected messages: 'logging initialized', 'database initialized', 'Kartix started', 'pty session created' with timestamps from 03:50:25Z."
+    },
+    {
+      "claim": "No ERROR-level log entries in startup",
+      "verified": true,
+      "source": "The copied log file contains only INFO-level entries (5 lines total), no ERROR entries present."
+    },
+    {
+      "claim": "Screenshot capture was blocked by permissions",
+      "verified": true,
+      "source": "missing.txt confirms 'missing_screenshot=1' and 'screenshot_error=could not create image from display'. No screenshot file exists in outputs."
+    },
+    {
+      "claim": "SQLite database has valid schema with migrations",
+      "verified": true,
+      "source": "DB backup file (kartix.db.f565fdea88, 45056 bytes) exists in outputs/db/. metrics.json records db_migrations_present assertion as pass with value 1."
+    }
+  ],
+  "eval_feedback": [
+    {
+      "issue": "Frontmost verification has contradictory evidence",
+      "severity": "medium",
+      "detail": "The agent's transcript claims Kartix was verified as frontmost (Step 7), and metrics.json records app_frontmost as pass. However, metadata.txt from capture-evidence.sh recorded frontmost_app=TextEdit and missing.txt logged a frontmost_mismatch. This suggests a timing gap between the agent's manual osascript check and the capture script's check. The expectation technically passes because the agent did perform the verification, but the conflicting evidence weakens confidence. A stronger test would capture the frontmost status atomically with other evidence."
+    },
+    {
+      "issue": "Screenshot expectation is arguably too strict given environment constraints",
+      "severity": "low",
+      "detail": "The screenshot failed purely due to macOS Screen Recording permissions, not due to agent error. The agent correctly identified the limitation, documented it, and collected all available non-visual evidence. Evaluators may want to distinguish between 'agent failed to attempt screenshot' vs 'screenshot blocked by OS permissions' -- this was the latter."
+    },
+    {
+      "issue": "No timing data captured",
+      "severity": "low",
+      "detail": "No timing.json was produced. Startup timing could be inferred from log timestamps (app started in ~500ms based on log entries from 03:50:25.054 to 03:50:25.556), but no explicit timing metrics were recorded by the agent."
+    },
+    {
+      "issue": "Missing coverage: window existence and properties",
+      "severity": "medium",
+      "detail": "The agent noted UI scripting was blocked (error -25211) for reading window properties, so no assertion was made about window title, size, or position. This is a gap in visual verification that complements the missing screenshot. The agent correctly identified this limitation but did not attempt alternative approaches (e.g., Accessibility Inspector, CGWindowListCopyWindowInfo via python)."
+    },
+    {
+      "issue": "Strong log-based assertions provide good non-visual coverage",
+      "severity": "positive",
+      "detail": "The agent's approach of identifying the startup log sequence from a prior day's log, then asserting against a fresh launch log, is a robust methodology. The log content was independently verified: all four markers plus zero errors confirmed from the copied log artifact."
+    }
+  ]
+}

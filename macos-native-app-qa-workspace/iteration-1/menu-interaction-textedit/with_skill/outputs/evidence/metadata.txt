@@ -1,0 +1,7 @@
+timestamp=2026-03-10T04:00:08Z
+app_name=TextEdit
+frontmost_app=TextEdit
+screenshot_scope=full-screen
+cwd=/Users/abhilashchadhar/uncloud/taurminal
+notes=Format change verification: Rich Text -> Plain Text via Format > Make Plain Text menu
+frontmost_after_activate=

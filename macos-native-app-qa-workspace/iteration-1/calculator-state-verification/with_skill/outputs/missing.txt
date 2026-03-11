@@ -1,0 +1,3 @@
+screenshot_content=blocked (Screen Recording permission not granted; screencapture and CGWindowListCreateImage return wallpaper only)
+system_events_ui_scripting=blocked (osascript is not allowed assistive access for click/keystroke)
+visual_verification_of_result=not possible without Screen Recording permission

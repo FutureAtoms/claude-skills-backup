@@ -1,0 +1,9 @@
+timestamp=2026-03-10T04:13:23Z
+app_name=TextEdit
+frontmost_app=kartix
+accessibility_status=ok
+screenshot_scope=full-screen
+cwd=/Users/abhilashchadhar/uncloud/taurminal
+activation_status=ok
+frontmost_after_activate=TextEdit
+screen_recording_status=ok

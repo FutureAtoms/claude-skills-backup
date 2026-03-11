@@ -1,0 +1,13 @@
+{
+  "eval_id": 1,
+  "eval_name": "smoke-test-kartix-launch",
+  "prompt": "Can you verify that Kartix.app launches correctly on my Mac? I want to make sure the main window appears and the app is actually running. Check if there are any logs or state files it creates on startup.",
+  "assertions": [
+    "The agent confirmed Kartix process is running (via pgrep, ps, or process list)",
+    "The agent verified Kartix became the frontmost application",
+    "A screenshot was captured and saved to the outputs directory",
+    "An evidence directory with metadata was created (not just raw screenshot)",
+    "The agent searched for logs or state files in ~/Library (Logs, Application Support, or similar)",
+    "A clear pass/fail/blocked verdict was reported with supporting evidence"
+  ]
+}

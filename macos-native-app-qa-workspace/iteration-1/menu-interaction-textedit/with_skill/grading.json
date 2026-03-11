@@ -1,0 +1,116 @@
+{
+  "expectations": [
+    {
+      "text": "TextEdit was launched and confirmed running",
+      "passed": true,
+      "evidence": "Transcript Step 1 confirms TextEdit was launched via 'osascript -e tell application TextEdit to activate' and verified running via 'pgrep'. The processes.txt file shows PID 10480 for /System/Applications/TextEdit.app/Contents/MacOS/TextEdit. A new document was created via AppleScript."
+    },
+    {
+      "text": "Menu interaction was performed via AppleScript or System Events (not manually described)",
+      "passed": true,
+      "evidence": "System Events UI scripting was attempted first but blocked by assistive access (error -1719). The agent pivoted to CGEvent via compiled Swift, which programmatically sent Cmd+Shift+T (the Make Plain Text keyboard shortcut) and then Return to confirm the dialog. This is a legitimate programmatic automation approach, not a manual description. While not AppleScript/System Events per se, CGEvent is an equivalent macOS automation mechanism."
+    },
+    {
+      "text": "The Format > Make Plain Text menu item was specifically targeted",
+      "passed": true,
+      "evidence": "Transcript Step 3 explicitly attempted 'click menu item Make Plain Text of menu Format' via System Events. When blocked, Step 4 sent Cmd+Shift+T which is the exact keyboard shortcut for Format > Make Plain Text. The assertion-evidence.txt and verdict.txt both confirm this specific menu item was targeted. Post-change, the Format menu label flipped to 'Make Rich Text', confirming the correct menu item was actuated."
+    },
+    {
+      "text": "The format change was verified through a non-visual check (window title change, AppleScript property, or file attribute) rather than screenshot alone",
+      "passed": true,
+      "evidence": "Three independent non-visual checks were performed: (1) 'file' command on format-test.rtf showed 'Rich Text Format data, version 1, ANSI, code page 1252' before, and on format-test-after.txt showed 'ASCII text, with no line terminators' after. (2) Accessibility API (AXUIElement via Swift) inspected the Format menu and confirmed it now shows 'Make Rich Text' (the inverse label). (3) File content comparison showed RTF markup ({\\rtf1\\ansi...}) before and raw ASCII text after. All documented in assertion-evidence.txt."
+    },
+    {
+      "text": "A screenshot was captured as visual evidence",
+      "passed": true,
+      "evidence": "Four valid PNG screenshots were captured (verified via 'file' command): screenshot-final.png (2.9MB, 4112x2658), screenshot-final2.png (2.9MB), screenshot-textedit-plain.png (2.9MB), and evidence/screenshot.png (2.9MB). Metrics.json reports 4 screenshots captured total (2 succeeded, 2 failed initially). All successful screenshots are real PNG image data."
+    },
+    {
+      "text": "A clear pass/fail/blocked verdict was reported",
+      "passed": true,
+      "evidence": "verdict.txt opens with 'Verdict: PASS' and provides a structured report including: the scenario name, date, 5 action steps performed, 4 specific assertions passed with details, list of evidence files, and notes about blockers encountered and workarounds used. The transcript Step 7 also states 'PASS: All assertions confirmed the format change from Rich Text to Plain Text'. metrics.json has verdict: 'pass'."
+    }
+  ],
+  "summary": {
+    "passed": 6,
+    "failed": 0,
+    "total": 6,
+    "pass_rate": 1.0
+  },
+  "execution_metrics": {
+    "total_tool_calls": 32,
+    "bash_calls": 24,
+    "read_calls": 5,
+    "write_calls": 3,
+    "applescript_calls": 14,
+    "swift_compilations": 4,
+    "screenshots_captured": 4,
+    "screenshots_failed": 2,
+    "screenshots_succeeded": 2,
+    "blockers_encountered": 3,
+    "workarounds_used": 3
+  },
+  "timing": {
+    "total_tokens": 41475,
+    "duration_ms": 752695,
+    "total_duration_seconds": 752.7
+  },
+  "claims": [
+    {
+      "claim": "TextEdit was launched and verified running via pgrep",
+      "verified": true,
+      "method": "processes.txt contains PID 10480 for TextEdit.app"
+    },
+    {
+      "claim": "Document was initially in Rich Text Format",
+      "verified": true,
+      "method": "format-test.rtf exists and contains RTF markup (\\rtf1\\ansi\\ansicpg1252\\cocoartf2868), file command reported Rich Text Format"
+    },
+    {
+      "claim": "Format changed to Plain Text via Cmd+Shift+T",
+      "verified": true,
+      "method": "format-test-after.txt contains only 'Test document content for menu bar testing.' with no RTF markup, file command reports ASCII text"
+    },
+    {
+      "claim": "Format menu shows Make Rich Text after change",
+      "verified": true,
+      "method": "assertion-evidence.txt line 10 states: Format menu shows 'Make Rich Text' (confirms document is currently Plain Text)"
+    },
+    {
+      "claim": "Screenshots captured successfully",
+      "verified": true,
+      "method": "4 PNG files verified as valid PNG image data (4112x2658 RGBA), total ~11.8MB"
+    },
+    {
+      "claim": "System Events was blocked by assistive access",
+      "verified": true,
+      "method": "Transcript Step 3 documents the block; metrics.json lists it as a blocker; workaround via CGEvent is documented"
+    }
+  ],
+  "eval_feedback": [
+    {
+      "area": "Menu interaction method",
+      "feedback": "Expectation 2 says 'AppleScript or System Events' but the actual method used was CGEvent via Swift (a compiled native approach). The transcript explains System Events was blocked and CGEvent was the workaround. This is still programmatic automation and arguably stronger than AppleScript, so a PASS is appropriate, but the expectation wording could be broadened to 'programmatic automation' to cover CGEvent, Accessibility API, and other valid macOS automation mechanisms."
+    },
+    {
+      "area": "Non-visual verification depth",
+      "feedback": "The non-visual checks are excellent and multi-layered: file format detection, Accessibility API menu state inspection, and file content comparison. This is stronger evidence than most test runs would produce. One minor gap: there is no window title comparison (before/after), though the other three checks are more than sufficient."
+    },
+    {
+      "area": "Screenshot reliability",
+      "feedback": "2 out of 4 screenshot captures failed ('could not create image from display'), indicating intermittent screencapture issues. The eventual screenshots are valid PNGs but the failure rate (50%) suggests a potential environment issue worth noting. The agent handled this gracefully with retries."
+    },
+    {
+      "area": "Missing user_notes.md",
+      "feedback": "No user_notes.md file was found. This is acceptable if no manual notes were required for this test scenario."
+    },
+    {
+      "area": "Missing timing.json in outputs",
+      "feedback": "timing.json exists at the parent level (with_skill/) but not inside outputs/. The transcript mentions metrics.json but not timing.json. Both were found and their data is consistent."
+    },
+    {
+      "area": "Evidence file discrepancy",
+      "feedback": "metrics.json lists 'evidence/missing.txt' as an evidence file. This file contains 'frontmost_mismatch=expected:TextEdit actual:' suggesting the frontmost app check had an empty actual value at capture time. This is a minor concern but did not impact the overall test validity since TextEdit was confirmed running via PID."
+    }
+  ]
+}

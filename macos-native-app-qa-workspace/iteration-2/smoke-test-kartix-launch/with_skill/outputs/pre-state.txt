@@ -1,0 +1,179 @@
+=== Pre-existing Kartix state scan ===
+Date: Tue Mar 10 05:12:33 CET 2026
+
+--- Library/Application Support ---
+total 2008
+drwxr-xr-x@   7 abhilashchadhar  staff     224 Mar 10 05:12 .
+drwx------+ 146 abhilashchadhar  staff    4672 Mar  9 20:56 ..
+-rw-r--r--@   1 abhilashchadhar  staff    4096 Mar  9 21:05 kartix.db
+-rw-r--r--@   1 abhilashchadhar  staff   32768 Mar 10 05:12 kartix.db-shm
+-rw-r--r--@   1 abhilashchadhar  staff  968232 Mar 10 05:11 kartix.db-wal
+-rw-r--r--@   1 abhilashchadhar  staff     254 Mar  9 22:05 kartix.toml
+drwxr-xr-x@   4 abhilashchadhar  staff     128 Mar 10 04:50 logs
+
+/Users/abhilashchadhar/Library/Application Support/com.kartix.terminal/logs:
+total 32
+drwxr-xr-x@ 4 abhilashchadhar  staff   128 Mar 10 04:50 .
+drwxr-xr-x@ 7 abhilashchadhar  staff   224 Mar 10 05:12 ..
+-rw-r--r--@ 1 abhilashchadhar  staff  8199 Mar  9 22:14 kartix.2026-03-09.log
+-rw-r--r--@ 1 abhilashchadhar  staff  2514 Mar 10 05:12 kartix.2026-03-10.log
+
+--- Library/Caches ---
+total 0
+drwxr-xr-x@   3 abhilashchadhar  staff    96 Mar  9 20:56 .
+drwx------+ 277 abhilashchadhar  staff  8864 Mar 10 04:58 ..
+drwxr-xr-x@   6 abhilashchadhar  staff   192 Mar 10 05:12 WebKit
+
+/Users/abhilashchadhar/Library/Caches/com.kartix.terminal/WebKit:
+total 0
+drwxr-xr-x@ 6 abhilashchadhar  staff  192 Mar 10 05:12 .
+drwxr-xr-x@ 3 abhilashchadhar  staff   96 Mar  9 20:56 ..
+drwxr-xr-x@ 2 abhilashchadhar  staff   64 Mar  9 20:56 AlternativeServices
+drwxr-xr-x@ 3 abhilashchadhar  staff   96 Mar  9 20:56 CacheStorage
+drwxr-xr-x@ 2 abhilashchadhar  staff   64 Mar  9 20:56 HSTS
+drwxr-xr-x@ 3 abhilashchadhar  staff   96 Mar  9 20:56 NetworkCache
+
+/Users/abhilashchadhar/Library/Caches/com.kartix.terminal/WebKit/AlternativeServices:
+total 0
+drwxr-xr-x@ 2 abhilashchadhar  staff   64 Mar  9 20:56 .
+drwxr-xr-x@ 6 abhilashchadhar  staff  192 Mar 10 05:12 ..
+
+/Users/abhilashchadhar/Library/Caches/com.kartix.terminal/WebKit/CacheStorage:
+total 8
+drwxr-xr-x@ 3 abhilashchadhar  staff   96 Mar  9 20:56 .
+drwxr-xr-x@ 6 abhilashchadhar  staff  192 Mar 10 05:12 ..
+-rw-------@ 1 abhilashchadhar  staff    8 Mar  9 20:56 salt
+
+/Users/abhilashchadhar/Library/Caches/com.kartix.terminal/WebKit/HSTS:
+total 0
+drwxr-xr-x@ 2 abhilashchadhar  staff   64 Mar  9 20:56 .
+drwxr-xr-x@ 6 abhilashchadhar  staff  192 Mar 10 05:12 ..
+
+/Users/abhilashchadhar/Library/Caches/com.kartix.terminal/WebKit/NetworkCache:
+total 0
+drwxr-xr-x@ 3 abhilashchadhar  staff   96 Mar  9 20:56 .
+drwxr-xr-x@ 6 abhilashchadhar  staff  192 Mar 10 05:12 ..
+drwx------@ 4 abhilashchadhar  staff  128 Mar  9 20:56 Version 17
+
+/Users/abhilashchadhar/Library/Caches/com.kartix.terminal/WebKit/NetworkCache/Version 17:
+total 8
+drwx------@ 4 abhilashchadhar  staff  128 Mar  9 20:56 .
+drwxr-xr-x@ 3 abhilashchadhar  staff   96 Mar  9 20:56 ..
+drwx------@ 2 abhilashchadhar  staff   64 Mar  9 20:56 Blobs
+-rw-------@ 1 abhilashchadhar  staff    8 Mar  9 20:56 salt
+
+/Users/abhilashchadhar/Library/Caches/com.kartix.terminal/WebKit/NetworkCache/Version 17/Blobs:
+total 0
+drwx------@ 2 abhilashchadhar  staff   64 Mar  9 20:56 .
+drwx------@ 4 abhilashchadhar  staff  128 Mar  9 20:56 ..
+
+--- Library/Logs ---
+
+--- Library/Preferences ---
+
+--- Library/Saved Application State ---
+
+--- Running process ---
+24678 /opt/homebrew/bin/zsh -c tmpdir=$(mktemp -d)
+log_dir="$HOME/Library/Application Support/com.kartix.terminal/logs"
+log_file="$log_dir/kartix.$(date +%Y-%m-%d).log"
+db_path="$HOME/Library/Application Support/com.kartix.terminal/kartix.db"
+out_dir="/Users/abhilashchadhar/uncloud/taurminal/output/native-app-qa/kartix-e2e-$(date +%Y%m%d-%H%M%S)"
+mkdir -p "$out_dir"
+
+app_path="/Users/abhilashchadhar/uncloud/taurminal/src-tauri/target/debug/bundle/macos/Kartix.app"
+if [[ ! -d "$app_path" ]]; then
+  echo "Kartix.app not found at $app_path" >&2
+  exit 1
+fi
+
+# Ensure a clean launch for this scenario.
+osascript -e 'tell application "Kartix" to quit' >/dev/null 2>&1 || true
+sleep 2
+pkill -x Kartix >/dev/null 2>&1 || true
+sleep 1
+
+before_count=0
+if [[ -f "$log_file" ]]; then
+  before_count=$(rg -F -c 'pty session created' "$log_file" || true)
+fi
+
+echo "before_count=$before_count"
+
+echo "launching app..."
+open -n "$app_path"
+
+# Wait for app process and startup log.
+for _ in $(seq 1 40); do
+  if pgrep -x Kartix >/dev/null 2>&1; then
+    break
+  fi
+  sleep 0.25
+done
+pgrep -x Kartix >/dev/null 2>&1 || { echo "Kartix process did not launch" >&2; exit 1; }
+
+for _ in $(seq 1 80); do
+  current_started=$(test -f "$log_file" && rg -F -c 'Kartix started' "$log_file" || true)
+  current_pty=$(test -f "$log_file" && rg -F -c 'pty session created' "$log_file" || true)
+  if (( current_pty >= before_count + 1 )); then
+    break
+  fi
+  sleep 0.25
+done
+
+launch_pty_count=$(test -f "$log_file" && rg -F -c 'pty session created' "$log_file" || true)
+echo "launch_pty_count=$launch_pty_count"
+if (( launch_pty_count < before_count + 1 )); then
+  echo "Launch did not create initial PTY session" >&2
+  exit 1
+fi
+
+# Drive real user action: Cmd+T for a new terminal tab.
+osascript <<'APPLESCRIPT'
+tell application "Kartix" to activate
+delay 1
+tell application "System Events"
+  keystroke "t" using command down
+end tell
+APPLESCRIPT
+
+for _ in $(seq 1 80); do
+  current_pty=$(test -f "$log_file" && rg -F -c 'pty session created' "$log_file" || true)
+  if (( current_pty >= launch_pty_count + 1 )); then
+    break
+  fi
+  sleep 0.25
+done
+
+after_tab_count=$(test -f "$log_file" && rg -F -c 'pty session created' "$log_file" || true)
+echo "after_tab_count=$after_tab_count"
+if (( after_tab_count < launch_pty_count + 1 )); then
+  echo "Cmd+T did not create a new PTY session" >&2
+  exit 1
+fi
+
+# Capture evidence.
+.agents/skills/macos-native-app-qa/scripts/capture-evidence.sh \
+  --app "Kartix" \
+  --out "$out_dir" \
+  --log "$log_file" \
+  --db "$db_path" \
+  --notes "Scenario: launch Kartix.app, verify startup PTY creation, then Cmd+T to create a second PTY. before_count=$before_count launch_pty_count=$launch_pty_count after_tab_count=$after_tab_count" >/dev/null
+
+# Add structured assertion artifacts.
+{
+  echo "before_count=$before_count"
+  echo "launch_pty_count=$launch_pty_count"
+  echo "after_tab_count=$after_tab_count"
+  echo "launch_delta=$((launch_pty_count - before_count))"
+  echo "new_tab_delta=$((after_tab_count - launch_pty_count))"
+} > "$out_dir/assertions.txt"
+
+sqlite3 -readonly "$db_path" '.tables' > "$out_dir/db_tables.txt"
+
+# Leave app running briefly for screenshot stability, then quit.
+sleep 1
+osascript -e 'tell application "Kartix" to quit' >/dev/null 2>&1 || true
+
+echo "$out_dir"
+24789 /Users/abhilashchadhar/uncloud/taurminal/src-tauri/target/debug/bundle/macos/Kartix.app/Contents/MacOS/kartix

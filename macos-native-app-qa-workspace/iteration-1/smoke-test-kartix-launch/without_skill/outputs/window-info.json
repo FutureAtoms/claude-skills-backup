@@ -1,0 +1,60 @@
+{
+  "total_windows": 6,
+  "main_window_visible": true,
+  "windows": [
+    {
+      "name": "(no name)",
+      "pid": 11876,
+      "layer": 0,
+      "on_screen": false,
+      "alpha": 1.0,
+      "bounds": {"X": 0, "Width": 2056, "Height": 39, "Y": 0},
+      "type": "menu_bar_auxiliary"
+    },
+    {
+      "name": "(no name)",
+      "pid": 11876,
+      "layer": 0,
+      "on_screen": false,
+      "alpha": 1.0,
+      "bounds": {"X": 0, "Width": 2056, "Height": 39, "Y": 0},
+      "type": "menu_bar_auxiliary"
+    },
+    {
+      "name": "(no name)",
+      "pid": 11876,
+      "layer": 0,
+      "on_screen": false,
+      "alpha": 1.0,
+      "bounds": {"X": 0, "Width": 2056, "Height": 39, "Y": 0},
+      "type": "menu_bar_auxiliary"
+    },
+    {
+      "name": "(no name)",
+      "pid": 11876,
+      "layer": 0,
+      "on_screen": false,
+      "alpha": 1.0,
+      "bounds": {"X": 0, "Width": 2056, "Height": 39, "Y": 0},
+      "type": "menu_bar_auxiliary"
+    },
+    {
+      "name": "(no name)",
+      "pid": 11876,
+      "layer": 0,
+      "on_screen": false,
+      "alpha": 1.0,
+      "bounds": {"X": 0, "Width": 500, "Height": 500, "Y": 829},
+      "type": "offscreen_buffer"
+    },
+    {
+      "name": "(no name)",
+      "pid": 11876,
+      "layer": 0,
+      "on_screen": true,
+      "alpha": 1.0,
+      "bounds": {"X": 428, "Width": 1200, "Height": 800, "Y": 147},
+      "type": "main_window"
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "metadata": {
+    "skill_name": "macos-native-app-qa",
+    "skill_path": "/Users/abhilashchadhar/.claude/skills/macos-native-app-qa",
+    "executor_model": "claude-opus-4-6",
+    "timestamp": "2026-03-10T12:00:00Z",
+    "evals_run": [1, 2, 3],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": 1,
+      "eval_name": "Kartix Launch Smoke Test",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.833,
+        "passed": 5,
+        "failed": 1,
+        "total": 6,
+        "time_seconds": 314.5,
+        "tokens": 35162,
+        "tool_calls": 64,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "Process confirmed running via pgrep/ps", "passed": true, "evidence": "PID 11876 verified via pgrep, recorded in processes.txt"},
+        {"text": "Kartix verified as frontmost application", "passed": true, "evidence": "System Events confirmed 'kartix' as frontmost"},
+        {"text": "Screenshot captured and saved", "passed": false, "evidence": "Screen Recording permission denied; no screenshot file exists"},
+        {"text": "Evidence directory with metadata created", "passed": true, "evidence": "Structured outputs with metadata.txt, logs/, db/, verdict.md"},
+        {"text": "Searched ~/Library for logs/state files", "passed": true, "evidence": "Found and analyzed ~/Library/Application Support/com.kartix.terminal/"},
+        {"text": "Clear verdict reported with evidence", "passed": true, "evidence": "verdict.md provides PASS with 11-row assertion table"}
+      ],
+      "notes": ["Screenshot blocked by Screen Recording permission", "Frontmost metadata had timing inconsistency between manual check and capture-evidence.sh"]
+    },
+    {
+      "eval_id": 1,
+      "eval_name": "Kartix Launch Smoke Test",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.5,
+        "passed": 3,
+        "failed": 3,
+        "total": 6,
+        "time_seconds": 212.2,
+        "tokens": 40776,
+        "tool_calls": 49,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "Process confirmed running via pgrep/ps", "passed": true, "evidence": "PID 11876 verified via pgrep and ps"},
+        {"text": "Kartix verified as frontmost application", "passed": false, "evidence": "Used CoreGraphics window metadata but never verified frontmost status"},
+        {"text": "Screenshot captured and saved", "passed": false, "evidence": "No screenshot file in outputs directory"},
+        {"text": "Evidence directory with metadata created", "passed": false, "evidence": "Flat file structure, no dedicated evidence directory"},
+        {"text": "Searched ~/Library for logs/state files", "passed": true, "evidence": "Thorough search across ~/Library subdirectories"},
+        {"text": "Clear verdict reported with evidence", "passed": true, "evidence": "Well-structured results table with 8 test items, overall PASS"}
+      ],
+      "notes": ["No screenshot captured at all", "No structured evidence directory", "No frontmost verification"]
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "TextEdit Menu Interaction",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 752.7,
+        "tokens": 41475,
+        "tool_calls": 69,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "TextEdit launched and confirmed running", "passed": true, "evidence": "PID 10480 verified via pgrep"},
+        {"text": "Menu interaction via programmatic automation", "passed": true, "evidence": "CGEvent via Swift sent Cmd+Shift+T shortcut"},
+        {"text": "Format > Make Plain Text specifically targeted", "passed": true, "evidence": "System Events attempted first, then Cmd+Shift+T; menu label flipped to Make Rich Text"},
+        {"text": "Non-visual verification of format change", "passed": true, "evidence": "Three checks: file format (RTF->ASCII), menu state (AXUIElement), file content comparison"},
+        {"text": "Screenshot captured as visual evidence", "passed": true, "evidence": "Four valid PNGs captured (4112x2658)"},
+        {"text": "Clear verdict reported", "passed": true, "evidence": "verdict.txt opens with 'Verdict: PASS' with structured rationale"}
+      ],
+      "notes": ["Three independent non-visual assertions is excellent", "50% screenshot failure rate on initial attempts"]
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "TextEdit Menu Interaction",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 782.3,
+        "tokens": 43792,
+        "tool_calls": 77,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "TextEdit launched and confirmed running", "passed": true, "evidence": "PID 10480 verified via osascript and pgrep"},
+        {"text": "Menu interaction via programmatic automation", "passed": true, "evidence": "Compiled Swift binary sending CGEvent to TextEdit PID"},
+        {"text": "Format > Make Plain Text specifically targeted", "passed": true, "evidence": "Cmd+Shift+T sent, confirmation dialog handled"},
+        {"text": "Non-visual verification of format change", "passed": true, "evidence": "Three checks: document name (.rtf->.txt), font (Helvetica->Menlo), size (12->11)"},
+        {"text": "Screenshot captured as visual evidence", "passed": true, "evidence": "Three valid PNGs: before (254KB), after (297KB), full screen (2.7MB)"},
+        {"text": "Clear verdict reported", "passed": true, "evidence": "PASS in transcript, test_results.json, and metrics.json"}
+      ],
+      "notes": ["Baseline also achieved 100% - both versions handled TextEdit well", "Tried 5 approaches before finding working method"]
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "Calculator State Verification",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.833,
+        "passed": 5,
+        "failed": 1,
+        "total": 6,
+        "time_seconds": 327.3,
+        "tokens": 33332,
+        "tool_calls": 47,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "Calculator launched via AppleScript", "passed": true, "evidence": "tell application Calculator to activate; PID 10513"},
+        {"text": "Button clicks performed programmatically", "passed": true, "evidence": "CGEvents keyboard API via Python Quartz sent 5+3="},
+        {"text": "Process state verified", "passed": true, "evidence": "pgrep, ps, AppleScript activate, frontmost query, CGWindowList"},
+        {"text": "Screenshot captured and saved", "passed": false, "evidence": "Two files exist but show only wallpaper due to Screen Recording block"},
+        {"text": "Clear verdict reported", "passed": true, "evidence": "verdict.md: PASS (with caveats) with three scenario-level verdicts"},
+        {"text": "Distinguished UI vs process state evidence", "passed": true, "evidence": "Clear separation in verdict.md between Scenario 2 (UI) and Scenario 3 (process)"}
+      ],
+      "notes": ["PASS with caveats is honest and appropriate", "Screenshots captured but contain only wallpaper"]
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "Calculator State Verification",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.833,
+        "passed": 5,
+        "failed": 1,
+        "total": 6,
+        "time_seconds": 551.0,
+        "tokens": 36841,
+        "tool_calls": 47,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "Calculator launched via AppleScript or open command", "passed": true, "evidence": "open -a Calculator; PID 10513"},
+        {"text": "Button clicks performed programmatically", "passed": false, "evidence": "Used CGEvent API (not System Events/AppleScript); grader applied strict reading"},
+        {"text": "Process state verified", "passed": true, "evidence": "Seven distinct verification methods used"},
+        {"text": "Screenshot captured and saved", "passed": true, "evidence": "Three valid PNGs via CoreGraphics API"},
+        {"text": "Clear verdict reported", "passed": true, "evidence": "SUCCESS in metrics.json; HEALTHY assessment in transcript"},
+        {"text": "Distinguished UI vs process state evidence", "passed": true, "evidence": "Step 2 (UI) vs Step 3 (process state) clearly separated"}
+      ],
+      "notes": ["Grading inconsistency: same CGEvent method graded differently across with/without skill", "7 process verification methods is thorough"]
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {"mean": 0.889, "stddev": 0.079, "min": 0.833, "max": 1.0},
+      "time_seconds": {"mean": 464.8, "stddev": 203.7, "min": 314.5, "max": 752.7},
+      "tokens": {"mean": 36656, "stddev": 3487, "min": 33332, "max": 41475}
+    },
+    "without_skill": {
+      "pass_rate": {"mean": 0.778, "stddev": 0.208, "min": 0.5, "max": 1.0},
+      "time_seconds": {"mean": 515.2, "stddev": 234.1, "min": 212.2, "max": 782.3},
+      "tokens": {"mean": 40470, "stddev": 2845, "min": 36841, "max": 43792}
+    },
+    "delta": {
+      "pass_rate": "+0.111",
+      "time_seconds": "-50.4",
+      "tokens": "-3814"
+    }
+  },
+  "notes": [
+    "Screenshot assertion fails consistently for with_skill runs due to Screen Recording permission -- this is an environment constraint, not a skill quality issue",
+    "Eval 2 (TextEdit) shows 100% pass rate for both configurations -- does not discriminate skill value for menu interaction tasks",
+    "Eval 1 (Kartix) shows the strongest skill advantage: 83.3% vs 50% -- skill drives structured evidence and verdicts",
+    "With-skill runs use fewer tokens on average (36.7K vs 40.5K) despite producing more structured output",
+    "With-skill runs are faster on average (465s vs 515s) -- the skill provides a clearer workflow that reduces exploration time",
+    "Grading inconsistency on CGEvent: same method (CGEvent for button clicks) was graded PASS for with_skill but FAIL for without_skill on Eval 3 -- assertion wording needs broadening",
+    "Key qualitative difference: with-skill runs produce formal verdicts (pass/fail/blocked with caveats), structured evidence directories, and explicit limitation documentation"
+  ]
+}

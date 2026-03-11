@@ -1,0 +1,66 @@
+{
+  "task": "smoke-test-kartix-launch",
+  "skill": "macos-native-app-qa",
+  "iteration": 2,
+  "variant": "with_skill",
+  "timestamp": "2026-03-10T04:14:00Z",
+  "verdict": "pass",
+  "tool_calls": {
+    "Read": 2,
+    "Bash": 22,
+    "Write": 3,
+    "Glob": 0,
+    "Grep": 0,
+    "Edit": 0
+  },
+  "total_tool_calls": 27,
+  "assertions": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "details": [
+      {"name": "process_running", "source": "pgrep", "result": "pass"},
+      {"name": "app_frontmost", "source": "System Events", "result": "pass"},
+      {"name": "window_exists", "source": "System Events", "result": "pass"},
+      {"name": "log_kartix_started", "source": "log-assert.sh", "result": "pass", "matches": 6},
+      {"name": "log_pty_session_created", "source": "log-assert.sh", "result": "pass", "matches": 6},
+      {"name": "log_database_initialized", "source": "log-assert.sh", "result": "pass", "matches": 12},
+      {"name": "db_migrations_success", "source": "sqlite-assert.sh", "result": "pass"},
+      {"name": "no_error_logs", "source": "grep", "result": "pass"},
+      {"name": "no_warn_logs", "source": "grep", "result": "pass"},
+      {"name": "config_file_exists", "source": "file check", "result": "pass"},
+      {"name": "sqlite_db_exists", "source": "file check", "result": "pass"}
+    ]
+  },
+  "evidence_files": [
+    "screenshot.png",
+    "kartix-launch-screenshot.png",
+    "metadata.txt",
+    "processes.txt",
+    "missing.txt",
+    "pre-state.txt",
+    "logs/kartix.2026-03-10.log.734b21995f",
+    "db/kartix.db.f565fdea88",
+    "kartix.toml",
+    "verdict.md",
+    "transcript.md"
+  ],
+  "app_info": {
+    "name": "Kartix",
+    "bundle_id": "com.kartix.terminal",
+    "version": "0.1.0",
+    "framework": "Tauri",
+    "window_size": "1200x800",
+    "window_position": "428,147"
+  },
+  "startup_files_found": [
+    "~/Library/Application Support/com.kartix.terminal/kartix.db",
+    "~/Library/Application Support/com.kartix.terminal/kartix.toml",
+    "~/Library/Application Support/com.kartix.terminal/logs/kartix.2026-03-10.log",
+    "~/Library/Caches/com.kartix.terminal/WebKit/"
+  ],
+  "permissions": {
+    "accessibility": "ok",
+    "screen_recording": "ok"
+  }
+}

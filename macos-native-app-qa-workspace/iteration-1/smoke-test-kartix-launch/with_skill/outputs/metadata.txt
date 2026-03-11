@@ -1,0 +1,9 @@
+timestamp=2026-03-10T03:52:21Z
+app_name=Kartix
+frontmost_app=TextEdit
+screenshot_scope=full-screen
+cwd=/Users/abhilashchadhar/uncloud/taurminal
+notes=Smoke test: Kartix launch verification
+frontmost_after_activate=
+copied_log=/Users/abhilashchadhar/Library/Application Support/com.kartix.terminal/logs/kartix.2026-03-10.log -> logs/kartix.2026-03-10.log.734b21995f
+copied_db=/Users/abhilashchadhar/Library/Application Support/com.kartix.terminal/kartix.db -> db/kartix.db.f565fdea88

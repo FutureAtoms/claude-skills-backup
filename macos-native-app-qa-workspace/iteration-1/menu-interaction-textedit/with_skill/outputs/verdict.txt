@@ -1,0 +1,30 @@
+Verdict: PASS
+
+Scenario: TextEdit Format > Make Plain Text menu interaction
+Date: 2026-03-10
+
+Action performed:
+  1. Launched TextEdit application
+  2. Created a new document with test text
+  3. Saved document to verify initial Rich Text Format (RTF)
+  4. Triggered Format > Make Plain Text via Cmd+Shift+T keyboard shortcut (sent via CGEvent)
+  5. Confirmed the format change dialog
+
+Assertions passed:
+  1. FILE FORMAT (before): `file` command reports "Rich Text Format data, version 1, ANSI, code page 1252"
+  2. FILE FORMAT (after): `file` command reports "ASCII text, with no line terminators"
+  3. MENU STATE: Accessibility API inspection of Format menu shows "Make Rich Text" (inverse label confirms current format is Plain Text)
+  4. FILE CONTENT: Before file contains RTF markup ({\rtf1\ansi...}), after file contains raw ASCII text only
+
+Evidence saved:
+  - format-test.rtf: Original Rich Text Format document
+  - format-test-after.txt: Document after conversion to Plain Text
+  - assertion-evidence.txt: Full assertion details and file comparisons
+  - evidence/screenshot.png: Full-screen screenshot with TextEdit visible
+  - evidence/metadata.txt: Capture metadata
+  - evidence/processes.txt: TextEdit process info
+
+Notes:
+  - System Events UI scripting (osascript assistive access) was blocked; used CGEvent keyboard shortcut as workaround
+  - Accessibility API (AXUIElement) was available for menu state inspection
+  - Screenshot capture succeeded on retry (initial attempts returned "could not create image from display")

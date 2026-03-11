@@ -1,0 +1,1 @@
+10480 /System/Applications/TextEdit.app/Contents/MacOS/TextEdit

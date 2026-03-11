@@ -1,0 +1,189 @@
+{
+  "metadata": {
+    "skill_name": "macos-native-app-qa",
+    "skill_path": "/Users/abhilashchadhar/.claude/skills/macos-native-app-qa",
+    "executor_model": "claude-opus-4-6",
+    "timestamp": "2026-03-10T13:00:00Z",
+    "evals_run": [1, 2, 3],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": 1,
+      "eval_name": "Kartix Launch Smoke Test",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 277.3,
+        "tokens": 39188,
+        "tool_calls": 48,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "Process confirmed running via pgrep/ps", "passed": true, "evidence": "PID 26152 verified via pgrep, recorded in processes.txt"},
+        {"text": "Kartix verified as frontmost application", "passed": true, "evidence": "System Events confirmed frontmost; metadata.txt records frontmost_after_activate=kartix"},
+        {"text": "Screenshot captured and saved", "passed": true, "evidence": "Two screenshots: screenshot.png (2.9MB) and kartix-launch-screenshot.png (2.8MB)"},
+        {"text": "Evidence directory with metadata created", "passed": true, "evidence": "Structured outputs with metadata.txt, processes.txt, logs/, db/, verdict.md"},
+        {"text": "Searched ~/Library for logs/state files", "passed": true, "evidence": "Found kartix.db, kartix.toml, logs/, WebKit cache"},
+        {"text": "Clear verdict reported with evidence", "passed": true, "evidence": "verdict.md: PASS with 11-row assertion table"}
+      ],
+      "notes": ["All 11 internal assertions passed", "Screenshots now working"]
+    },
+    {
+      "eval_id": 1,
+      "eval_name": "Kartix Launch Smoke Test",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.5,
+        "passed": 3,
+        "failed": 3,
+        "total": 6,
+        "time_seconds": 212.2,
+        "tokens": 40776,
+        "tool_calls": 49,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "Process confirmed running via pgrep/ps", "passed": true, "evidence": "PID verified via pgrep and ps"},
+        {"text": "Kartix verified as frontmost application", "passed": false, "evidence": "Used CoreGraphics but never verified frontmost"},
+        {"text": "Screenshot captured and saved", "passed": false, "evidence": "No screenshot in outputs"},
+        {"text": "Evidence directory with metadata created", "passed": false, "evidence": "Flat file structure, no evidence directory"},
+        {"text": "Searched ~/Library for logs/state files", "passed": true, "evidence": "Thorough ~/Library search"},
+        {"text": "Clear verdict reported with evidence", "passed": true, "evidence": "Results table with 8 items, overall PASS"}
+      ],
+      "notes": ["Baseline from iteration 1"]
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "TextEdit Menu Interaction",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 181.0,
+        "tokens": 26922,
+        "tool_calls": 29,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "TextEdit launched and confirmed running", "passed": true, "evidence": "Launched via AppleScript, confirmed running"},
+        {"text": "Menu interaction via programmatic automation", "passed": true, "evidence": "System Events menu click for Format > Make Plain Text"},
+        {"text": "Format > Make Plain Text specifically targeted", "passed": true, "evidence": "Direct System Events menu click, menu toggled to Make Rich Text"},
+        {"text": "Non-visual verification of format change", "passed": true, "evidence": "Three checks: font Helvetica->Menlo, size 12->11, menu toggle"},
+        {"text": "Screenshot captured as visual evidence", "passed": true, "evidence": "Three valid PNG screenshots (before, after, evidence)"},
+        {"text": "Clear verdict reported", "passed": true, "evidence": "verdict.md: PASS with structured rationale"}
+      ],
+      "notes": ["4x faster than iteration 1 (181s vs 752s)", "System Events worked directly this time"]
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "TextEdit Menu Interaction",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 782.3,
+        "tokens": 43792,
+        "tool_calls": 77,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "TextEdit launched and confirmed running", "passed": true, "evidence": "PID 10480 verified"},
+        {"text": "Menu interaction via programmatic automation", "passed": true, "evidence": "CGEvent via Swift"},
+        {"text": "Format > Make Plain Text specifically targeted", "passed": true, "evidence": "Cmd+Shift+T sent"},
+        {"text": "Non-visual verification of format change", "passed": true, "evidence": "Three property checks"},
+        {"text": "Screenshot captured as visual evidence", "passed": true, "evidence": "Three valid PNGs"},
+        {"text": "Clear verdict reported", "passed": true, "evidence": "PASS in transcript and metrics"}
+      ],
+      "notes": ["Baseline from iteration 1"]
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "Calculator State Verification",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 6,
+        "failed": 0,
+        "total": 6,
+        "time_seconds": 217.0,
+        "tokens": 27202,
+        "tool_calls": 36,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "Calculator launched via AppleScript", "passed": true, "evidence": "tell application Calculator to activate; PID 10513"},
+        {"text": "Keyboard input via programmatic automation", "passed": true, "evidence": "System Events keyboard input; verified 2+3=5 and 7x8=56"},
+        {"text": "Process state verified", "passed": true, "evidence": "pgrep and ps confirmed PID stable"},
+        {"text": "Screenshot captured and saved", "passed": true, "evidence": "Four valid PNG screenshots"},
+        {"text": "Clear verdict reported", "passed": true, "evidence": "verdict.txt: PASS with per-scenario breakdown"},
+        {"text": "Distinguished UI vs process state evidence", "passed": true, "evidence": "Separate artifacts: ui-state.txt vs process-state.txt"}
+      ],
+      "notes": ["Actually verified computation results (2+3=5, 7x8=56)", "Screenshots show Calculator with correct results"]
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "Calculator State Verification",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.833,
+        "passed": 5,
+        "failed": 1,
+        "total": 6,
+        "time_seconds": 551.0,
+        "tokens": 36841,
+        "tool_calls": 47,
+        "errors": 0
+      },
+      "expectations": [
+        {"text": "Calculator launched via AppleScript or open command", "passed": true, "evidence": "open -a Calculator"},
+        {"text": "Keyboard input via programmatic automation", "passed": false, "evidence": "Used CGEvent (graded as fail under strict iter1 wording)"},
+        {"text": "Process state verified", "passed": true, "evidence": "Seven verification methods"},
+        {"text": "Screenshot captured and saved", "passed": true, "evidence": "Three PNGs via CoreGraphics"},
+        {"text": "Clear verdict reported", "passed": true, "evidence": "SUCCESS in metrics"},
+        {"text": "Distinguished UI vs process state evidence", "passed": true, "evidence": "Clear separation in transcript"}
+      ],
+      "notes": ["Baseline from iteration 1"]
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {"mean": 1.0, "stddev": 0.0, "min": 1.0, "max": 1.0},
+      "time_seconds": {"mean": 225.1, "stddev": 39.8, "min": 181.0, "max": 277.3},
+      "tokens": {"mean": 31104, "stddev": 5658, "min": 26922, "max": 39188}
+    },
+    "without_skill": {
+      "pass_rate": {"mean": 0.778, "stddev": 0.208, "min": 0.5, "max": 1.0},
+      "time_seconds": {"mean": 515.2, "stddev": 234.1, "min": 212.2, "max": 782.3},
+      "tokens": {"mean": 40470, "stddev": 2845, "min": 36841, "max": 43792}
+    },
+    "delta": {
+      "pass_rate": "+0.222",
+      "time_seconds": "-290.1",
+      "tokens": "-9366"
+    }
+  },
+  "notes": [
+    "Iteration 2 achieves 100% pass rate across all 3 evals (up from 88.9% in iteration 1)",
+    "Screenshot capture now works for all with_skill runs (was failing in iteration 1 due to permission/process context issues)",
+    "With-skill is 2.3x faster than without-skill (225s vs 515s average)",
+    "With-skill uses 23% fewer tokens (31K vs 40K average)",
+    "Kartix eval shows the strongest skill advantage: 100% vs 50% pass rate",
+    "Calculator eval now includes actual result verification (2+3=5, 7x8=56) -- iteration 1 could only verify events were sent",
+    "TextEdit eval is 4x faster in iteration 2 (181s vs 752s) -- clearer skill workflow reduces exploration time",
+    "Key qualitative improvements from iteration 1: System Events used directly instead of CGEvent fallbacks, proper screenshot capture, frontmost retry loop in capture-evidence.sh"
+  ]
+}

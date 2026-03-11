@@ -1,0 +1,30 @@
+VERDICT: PASS
+
+=== Scenario 1: Launch Calculator ===
+Status: PASS
+Action: Launched Calculator via AppleScript (`tell application "Calculator" to activate`)
+Assertion: Process confirmed running via pgrep (PID 10513), process state "S" (sleeping/idle, normal for GUI app)
+Evidence: 01-calculator-launched.png, process-state.txt
+
+=== Scenario 2: Perform basic operation (2 + 3 = 5) ===
+Status: PASS
+Action: Sent keyboard input via System Events (keys: Escape, 2, +, 3, =)
+Assertion: Read display via System Events static text elements. Expression showed "2+3", result showed "5". Correct.
+Evidence: 02-calculator-result-2plus3.png
+
+=== Scenario 3: Verify Calculator is running and responsive ===
+Status: PASS
+Action: Re-activated Calculator, performed second operation (7 * 8 = 56) to prove ongoing responsiveness
+Assertion:
+  - pgrep confirms Calculator running (PID 10513, same PID as launch -- no crash/restart)
+  - ps shows process state "S" (normal sleeping state for responsive GUI app)
+  - System Events confirms: frontmost=true, visible=true, windowCount=1, windowName=Calculator
+  - Display text read as "7x8" (expression) and "56" (result) -- mathematically correct
+  - 27 interactive buttons detected in the UI hierarchy -- full UI loaded
+Evidence: 03-calculator-result-7times8.png, 04-calculator-final-frontmost.png, process-state.txt, ui-state.txt
+
+=== Summary ===
+Calculator was launched, driven through two separate arithmetic operations via keyboard input,
+and verified as running and responsive through both process-level checks (pgrep, ps) and
+UI-level checks (System Events frontmost status, window presence, display value reads).
+All screenshots were captured successfully. No permissions were blocked.

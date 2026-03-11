@@ -1,0 +1,39 @@
+========================================
+Calculator Process State Verification
+Date: Tue Mar 10 04:53:12 CET 2026
+========================================
+
+1. PROCESS IDENTIFICATION
+   PID: 10513
+   Binary: /System/Applications/Calculator.app/Contents/MacOS/Calculator
+   Bundle ID: com.apple.calculator
+
+2. PROCESS DETAILS
+  PID  PPID USER             %CPU %MEM STAT STARTED                           TIME COMMAND
+10513     1 abhilashchadhar   0.0  0.2 S    Tue Mar 10 04:49:16 2026       0:01.01 /System/Applications/Calculator.app/Contents/MacOS/Calculator
+
+3. PROCESS STATE
+   State: S   
+   Interpretation: S = Interruptible sleep (healthy, waiting for input)
+
+4. APPLE EVENT RESPONSIVENESS
+   Response: Calculator v12.0
+
+5. LSAPPINFO REGISTRATION
+"Calculator" ASN:0x0-0x433433: (in front) 
+    bundleID="com.apple.calculator"
+    bundle path="/System/Applications/Calculator.app"
+    executable path="/System/Applications/Calculator.app/Contents/MacOS/Calculator"
+    pid = 10513 type="Foreground" flavor=3 Version="225" fileType="APPL" Arch=ARM64 sandboxed 
+    coalition: 28190
+    launch time =  236 seconds ago, 2026/03/10 04:49:16 ( 3 minutes, 56.0513 seconds ago )
+    checkin time = 236 seconds ago, 2026/03/10 04:49:16 ( 3 minutes, 55.9878 seconds ago )
+    launch to checkin time: 0.0635135 seconds
+
+
+6. OPEN FILE DESCRIPTORS
+   Count: 60
+
+7. MEMORY USAGE
+   Resident: 87 MB
+   Virtual: 425481 MB

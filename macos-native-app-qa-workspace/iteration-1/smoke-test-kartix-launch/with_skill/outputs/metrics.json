@@ -1,0 +1,58 @@
+{
+  "test_name": "Kartix Launch Smoke Test",
+  "date": "2026-03-10",
+  "verdict": "pass",
+  "tool_calls": {
+    "Read": 4,
+    "Bash": 28,
+    "Write": 3,
+    "Glob": 0,
+    "Grep": 0,
+    "Edit": 0,
+    "total": 35
+  },
+  "assertions": {
+    "total": 8,
+    "passed": 8,
+    "failed": 0,
+    "blocked": 0,
+    "details": [
+      {"name": "process_running", "result": "pass", "source": "pgrep"},
+      {"name": "app_frontmost", "result": "pass", "source": "System Events"},
+      {"name": "log_logging_initialized", "result": "pass", "source": "log-assert.sh", "matches": 1},
+      {"name": "log_database_initialized", "result": "pass", "source": "log-assert.sh", "matches": 2},
+      {"name": "log_kartix_started", "result": "pass", "source": "log-assert.sh", "matches": 1},
+      {"name": "log_pty_session_created", "result": "pass", "source": "log-assert.sh", "matches": 1},
+      {"name": "log_no_errors", "result": "pass", "source": "log-assert.sh", "matches": 0},
+      {"name": "db_migrations_present", "result": "pass", "source": "sqlite-assert.sh", "value": 1}
+    ]
+  },
+  "evidence": {
+    "screenshot": "blocked",
+    "screenshot_reason": "Screen Recording permission denied",
+    "log_copy": true,
+    "db_backup": true,
+    "metadata": true,
+    "process_info": true
+  },
+  "app_info": {
+    "app_path": "/Applications/Kartix.app",
+    "process_name": "kartix",
+    "pid": 11876,
+    "state_dir": "~/Library/Application Support/com.kartix.terminal/",
+    "log_dir": "~/Library/Application Support/com.kartix.terminal/logs/",
+    "config_file": "~/Library/Application Support/com.kartix.terminal/kartix.toml",
+    "database_file": "~/Library/Application Support/com.kartix.terminal/kartix.db"
+  },
+  "startup_sequence": [
+    "logging initialized",
+    "database initialized",
+    "Kartix started",
+    "pty session created"
+  ],
+  "permissions_status": {
+    "accessibility_basic": "granted",
+    "accessibility_ui_scripting": "denied",
+    "screen_recording": "denied"
+  }
+}

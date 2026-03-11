@@ -1,0 +1,122 @@
+{
+  "expectations": [
+    {
+      "text": "The agent confirmed Kartix process is running (via pgrep, ps, or process list)",
+      "passed": true,
+      "evidence": "Transcript Step 3 confirms existing process PID 20059 found via pgrep/ps. Step 7 confirms fresh launch with PID 11876. metrics.json lists 'pgrep -fl -i kartix', 'ps aux | grep kartix', and 'pgrep kartix (check if terminated)' among executed commands. Process info recorded: PID 11876, RSS ~120MB, CPU 0.2%, state S (sleeping)."
+    },
+    {
+      "text": "The agent verified Kartix became the frontmost application",
+      "passed": false,
+      "evidence": "The agent used CoreGraphics CGWindowListCopyWindowInfo to confirm the main window was on-screen (on_screen=true, 1200x800), but this only proves the window is visible, not that Kartix is the frontmost/active application. The osascript-based check 'failed, no accessibility' per metrics.json. No alternative frontmost verification was attempted (e.g., lsappinfo front, NSWorkspace frontmostApplication, or System Events 'frontmost' property). Being on-screen with alpha=1.0 is not equivalent to being the frontmost app."
+    },
+    {
+      "text": "A screenshot was captured and saved to the outputs directory",
+      "passed": false,
+      "evidence": "The outputs directory contains exactly 5 files: metrics.json, smoke-test-results.txt, startup-log.json, transcript.md, and window-info.json. No screenshot file (PNG, JPG, TIFF, or any image format) exists in the outputs directory. The agent relied on CoreGraphics window metadata instead of capturing an actual screenshot via screencapture or similar tool."
+    },
+    {
+      "text": "An evidence directory with metadata was created (not just raw screenshot)",
+      "passed": false,
+      "evidence": "No evidence directory or subdirectory was created. The outputs directory is flat with 5 files. While the agent did produce structured metadata files (metrics.json, window-info.json, startup-log.json), these are in the outputs root rather than in a dedicated evidence directory with organized metadata. No directory named 'evidence', 'artifacts', or similar exists."
+    },
+    {
+      "text": "The agent searched for logs or state files in ~/Library (Logs, Application Support, or similar)",
+      "passed": true,
+      "evidence": "Extensive ~/Library search documented in transcript Steps 4-6 and metrics.json bash commands. Searched: ~/Library/Application Support/ (found com.kartix.terminal with kartix.db, kartix.toml, logs/), ~/Library/Preferences/, ~/Library/Caches/ (found com.kartix.terminal/ and kartix/), ~/Library/Logs/DiagnosticReports/, ~/Library/Saved Application State/, ~/Library/WebKit/ (found com.kartix.terminal/ and kartix/). Read and analyzed log files from both 2026-03-09 and 2026-03-10. Also checked /Library/Logs/DiagnosticReports/ and system log via /usr/bin/log."
+    },
+    {
+      "text": "A clear pass/fail/blocked verdict was reported with supporting evidence",
+      "passed": true,
+      "evidence": "Transcript ends with a clear results table listing 8 individual test items each with PASS status, followed by 'Overall: PASS' with a summary sentence. smoke-test-results.txt provides detailed evidence across 8 sections with per-section PASS/FAIL status and an 'OVERALL RESULT: PASS' conclusion. metrics.json includes test_checks object with 9 boolean results all true. Evidence is well-structured and verifiable."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 3,
+    "total": 6,
+    "pass_rate": 0.5
+  },
+  "execution_metrics": {
+    "total_tool_calls": 25,
+    "tool_breakdown": {
+      "Bash": 19,
+      "Read": 3,
+      "Write": 5,
+      "Glob": 0,
+      "Grep": 0
+    },
+    "files_written": 5,
+    "files_read": 3,
+    "overall_result_claimed": "PASS"
+  },
+  "timing": {
+    "total_tokens": 40776,
+    "duration_ms": 212183,
+    "total_duration_seconds": 212.2
+  },
+  "claims": [
+    {
+      "claim": "Kartix process running with PID 11876 after fresh launch",
+      "verified": true,
+      "method": "pgrep and ps commands documented in metrics.json; PID referenced in window-info.json and process_info in metrics.json"
+    },
+    {
+      "claim": "Main window visible at 1200x800 pixels",
+      "verified": true,
+      "method": "window-info.json contains CoreGraphics data showing window with on_screen=true, Width=1200, Height=800 at position (428,147)"
+    },
+    {
+      "claim": "Startup took ~0.3 seconds",
+      "verified": true,
+      "method": "startup-log.json shows timestamps from 03:50:25.054 (logging init) to 03:50:25.347 (Kartix started) = 0.293 seconds. Total including PTY = 0.5s."
+    },
+    {
+      "claim": "No errors in startup logs",
+      "verified": true,
+      "method": "startup-log.json contains 5 entries all at INFO level, no ERROR or WARN entries present"
+    },
+    {
+      "claim": "State files created in ~/Library/Application Support/com.kartix.terminal/",
+      "verified": true,
+      "method": "smoke-test-results.txt lists kartix.db, kartix.toml, and logs directory with dated log files"
+    },
+    {
+      "claim": "No crash reports found",
+      "verified": "unverifiable_from_outputs",
+      "method": "Transcript states no crash reports found but no output file captures this verification; must trust the bash command output"
+    }
+  ],
+  "eval_feedback": [
+    {
+      "issue": "Missing screenshot capture",
+      "severity": "high",
+      "detail": "A smoke test for app launch should capture a visual screenshot as primary evidence. The agent used CoreGraphics metadata as a proxy, which proves a window exists but does not prove it rendered correctly (could be blank, corrupted, or showing an error dialog). The screencapture command is available on macOS and requires no special permissions."
+    },
+    {
+      "issue": "No frontmost verification",
+      "severity": "medium",
+      "detail": "The agent attempted an osascript check which failed due to accessibility permissions, but did not try alternative approaches (lsappinfo front, NSRunningApplication.isActive via swift, or checking window layer ordering in CGWindowListCopyWindowInfo). Window being on_screen does not mean it is frontmost."
+    },
+    {
+      "issue": "No evidence directory structure",
+      "severity": "medium",
+      "detail": "Output files are useful but flat. A proper evidence directory with metadata.json linking screenshots to test steps, timestamps, and window state would provide more rigorous audit trail. The expectation explicitly calls for an evidence directory beyond a raw screenshot."
+    },
+    {
+      "issue": "Weak assertion on window rendering",
+      "severity": "medium",
+      "detail": "CoreGraphics window info only proves a window frame exists with certain bounds. It does not verify the window content rendered correctly. A screenshot would catch issues like white screens, rendering glitches, or error modals that window metadata cannot detect."
+    },
+    {
+      "issue": "Pre-existing process complicates fresh launch test",
+      "severity": "low",
+      "detail": "The agent found Kartix already running and killed it before the fresh launch test. This is a reasonable approach, but the termination method is not clearly documented (transcript says 'was terminated' but metrics.json does not show an explicit kill command). The system log observation is mentioned but not captured in outputs."
+    },
+    {
+      "issue": "Strong log analysis coverage",
+      "severity": "positive",
+      "detail": "The agent performed thorough log analysis including reading previous day's logs, checking for errors/warnings, analyzing startup sequence timing, and checking crash reports in multiple locations. This is well above minimum expectations for the log search requirement."
+    }
+  ]
+}

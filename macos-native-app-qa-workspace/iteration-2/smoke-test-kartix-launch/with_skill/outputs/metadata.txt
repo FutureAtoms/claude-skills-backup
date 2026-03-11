@@ -1,0 +1,12 @@
+timestamp=2026-03-10T04:14:17Z
+app_name=Kartix
+frontmost_app=kartix
+accessibility_status=ok
+screenshot_scope=full-screen
+cwd=/Users/abhilashchadhar/uncloud/taurminal
+notes=Smoke test: verify Kartix.app launches correctly, main window appears, app is running, and startup files are created.
+activation_status=ok
+frontmost_after_activate=kartix
+screen_recording_status=ok
+copied_log=/Users/abhilashchadhar/Library/Application Support/com.kartix.terminal/logs/kartix.2026-03-10.log -> logs/kartix.2026-03-10.log.734b21995f
+copied_db=/Users/abhilashchadhar/Library/Application Support/com.kartix.terminal/kartix.db -> db/kartix.db.f565fdea88

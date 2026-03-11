@@ -1,0 +1,128 @@
+================================================================
+KARTIX.APP SMOKE TEST RESULTS
+================================================================
+Date: 2026-03-10
+Test Machine: macOS Darwin 25.3.0 (arm64)
+System Memory: 36 GB
+
+================================================================
+1. APP BUNDLE VERIFICATION
+================================================================
+Location: /Applications/Kartix.app
+Bundle ID: com.kartix.terminal
+Version: 0.1.0
+Executable: /Applications/Kartix.app/Contents/MacOS/kartix
+Architecture: arm64 (Mach-O thin)
+Code Signing: Ad-hoc (linker-signed), no TeamIdentifier
+Status: PASS - App bundle is valid and properly structured
+
+================================================================
+2. LAUNCH TEST
+================================================================
+Launch Method: open -a /Applications/Kartix.app
+Launch Time: ~0.3 seconds (from logging init to "Kartix started")
+  - 03:50:25.054 - Logging initialized
+  - 03:50:25.073 - Database initialized
+  - 03:50:25.347 - Kartix started
+  - 03:50:25.555 - PTY session created (shell: /opt/homebrew/bin/zsh)
+Process PID: 11876
+Process PPID: 1 (launchd)
+Process State: S (sleeping/idle - normal for GUI app)
+Status: PASS - App launches successfully with no errors
+
+================================================================
+3. MAIN WINDOW VERIFICATION
+================================================================
+Window Detection Method: CoreGraphics CGWindowListCopyWindowInfo
+Main Window Found: YES
+  - Position: X=428, Y=147
+  - Size: 1200x800 pixels
+  - Layer: 0 (normal window layer)
+  - On Screen: true
+  - Alpha: 1.0 (fully opaque)
+Additional Windows: 5 auxiliary windows (menu bar, offscreen buffers)
+Status: PASS - Main window is visible and on-screen
+
+================================================================
+4. RESOURCE USAGE
+================================================================
+RSS (Resident Memory): ~120 MB
+CPU Usage: 0.2%
+Status: PASS - Resource usage is normal for a Tauri-based terminal app
+
+================================================================
+5. FILES CREATED ON STARTUP
+================================================================
+Application Support:
+  /Users/abhilashchadhar/Library/Application Support/com.kartix.terminal/
+    - kartix.db          (SQLite database, 4 KB + 877 KB WAL)
+    - kartix.db-shm      (SQLite shared memory, 32 KB)
+    - kartix.db-wal      (SQLite write-ahead log, 877 KB)
+    - kartix.toml         (Configuration file)
+    - logs/kartix.2026-03-10.log  (Daily log file)
+
+WebKit Data:
+  /Users/abhilashchadhar/Library/WebKit/com.kartix.terminal/
+    - WebsiteData/Default/*/LocalStorage/localstorage.sqlite3
+    - WebsiteData/ResourceLoadStatistics/*.db
+    - WebsiteData/MediaKeys/v1/salt
+
+Cache Data:
+  /Users/abhilashchadhar/Library/Caches/com.kartix.terminal/
+    - WebKit/NetworkCache/
+    - WebKit/CacheStorage/
+
+  /Users/abhilashchadhar/Library/Caches/kartix/
+    - WebKit/NetworkCache/ (multiple cached resources)
+    - WebKit/AlternativeServices/AlternativeService.sqlite
+
+WebKit Data (secondary):
+  /Users/abhilashchadhar/Library/WebKit/kartix/
+    - WebsiteData/Default/*/LocalStorage/localstorage.sqlite3
+    - WebsiteData/ResourceLoadStatistics/*.db
+
+Status: PASS - Expected files created for a Tauri/WebKit-based app
+
+================================================================
+6. LOG ANALYSIS
+================================================================
+Log Format: JSON (structured logging)
+Log Rotation: Daily files (kartix.YYYY-MM-DD.log)
+Startup Sequence (from logs):
+  1. Logging initialized
+  2. Database initialized (SQLite at Application Support path)
+  3. "Kartix started" confirmation
+  4. PTY session created with default shell (zsh)
+Error Entries: NONE found in startup logs
+Status: PASS - Clean startup with no errors or warnings
+
+================================================================
+7. CONFIGURATION
+================================================================
+Config File: kartix.toml
+Contents:
+  - version = 1
+  - terminal.scrollback_lines = 10000
+  - terminal.cursor_style = "block"
+  - terminal.font_family = "JetBrains Mono"
+  - terminal.font_size = 14
+  - appearance.theme = "dark"
+  - appearance.window_decorations = true
+  - checkpoints.restore_enabled = false
+Status: PASS - Valid configuration file
+
+================================================================
+8. CRASH REPORTS
+================================================================
+No crash reports found in:
+  - ~/Library/Logs/DiagnosticReports/
+  - /Library/Logs/DiagnosticReports/
+Status: PASS - No crashes detected
+
+================================================================
+OVERALL RESULT: PASS
+================================================================
+Kartix.app (v0.1.0) launches correctly on this Mac.
+The main window appears at 1200x800 pixels, the app creates expected
+state files (SQLite DB, config, logs), and no errors or crashes
+were detected during startup.

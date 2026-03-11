@@ -1,0 +1,60 @@
+{
+  "task": "Calculator State Verification",
+  "timestamp": "2026-03-10T03:54:00Z",
+  "skill_used": "macos-native-app-qa",
+  "tool_calls": {
+    "bash": 18,
+    "read": 6,
+    "write": 3,
+    "edit": 0,
+    "glob": 1,
+    "grep": 0,
+    "total": 28
+  },
+  "assertions": {
+    "total": 6,
+    "passed": 6,
+    "failed": 0,
+    "blocked": 0,
+    "details": [
+      {"name": "process_running", "result": "PASS", "method": "pgrep Calculator", "value": "PID 10513"},
+      {"name": "frontmost_after_activate", "result": "PASS", "method": "System Events frontmost query", "value": "Calculator"},
+      {"name": "activate_responsive", "result": "PASS", "method": "AppleScript activate", "value": "success"},
+      {"name": "window_onscreen", "result": "PASS", "method": "CGWindowList", "value": "WindowID 2345, alpha 1.0, onscreen true"},
+      {"name": "window_bounds_valid", "result": "PASS", "method": "CGWindowList", "value": "230x408 at (1245,839)"},
+      {"name": "cgevents_keyboard", "result": "PASS", "method": "Python Quartz CGEvents", "value": "5+3= keystrokes sent"}
+    ]
+  },
+  "evidence_captured": {
+    "screenshots": {
+      "count": 2,
+      "files": ["screenshot.png", "screenshot_calculator.png"],
+      "useful": false,
+      "reason": "Screen Recording permission blocked - captures show wallpaper only"
+    },
+    "process_state": true,
+    "metadata": true,
+    "verdict": true,
+    "transcript": true
+  },
+  "permissions": {
+    "applescript_activate": "granted",
+    "system_events_query": "granted",
+    "system_events_ui_scripting": "blocked",
+    "system_events_keystroke": "blocked",
+    "cgevents_keyboard": "granted",
+    "cgwindowlist_query": "granted",
+    "screen_recording": "blocked",
+    "screencapture": "blocked"
+  },
+  "verdict": "PASS",
+  "verdict_caveats": [
+    "Visual result of arithmetic operation not independently verifiable without Screen Recording permission",
+    "System Events UI scripting blocked - used CGEvents as workaround for keyboard input",
+    "Screenshots contain wallpaper only, not actual window content"
+  ],
+  "workarounds_used": [
+    "CGEvents API (Python Quartz) for keyboard simulation instead of System Events keystroke",
+    "CGWindowList for window state verification instead of System Events UI element inspection"
+  ]
+}

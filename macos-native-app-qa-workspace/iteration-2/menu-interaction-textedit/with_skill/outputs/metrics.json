@@ -1,0 +1,66 @@
+{
+  "task": "TextEdit Menu Bar QA - Format > Make Plain Text",
+  "verdict": "PASS",
+  "timestamp": "2026-03-10T04:13:00Z",
+  "tool_calls": {
+    "Read": 4,
+    "Bash": 13,
+    "Write": 3,
+    "Glob": 0,
+    "Grep": 0,
+    "Edit": 0,
+    "total": 20
+  },
+  "breakdown": {
+    "Read_SKILL_md": 1,
+    "Read_screenshots": 3,
+    "Bash_precondition_checks": 4,
+    "Bash_mkdir": 1,
+    "Bash_applescript_drive": 4,
+    "Bash_screencapture": 2,
+    "Bash_capture_evidence_sh": 1,
+    "Bash_read_evidence_files": 1,
+    "Write_verdict": 1,
+    "Write_transcript": 1,
+    "Write_metrics": 1
+  },
+  "assertions": {
+    "font_change": {
+      "description": "Document font changed from Helvetica to Menlo-Regular",
+      "before": "Helvetica",
+      "after": "Menlo-Regular",
+      "passed": true
+    },
+    "size_change": {
+      "description": "Document font size changed from 12.0 to 11.0",
+      "before": 12.0,
+      "after": 11.0,
+      "passed": true
+    },
+    "menu_toggle": {
+      "description": "Format menu now shows 'Make Rich Text' instead of 'Make Plain Text'",
+      "expected": "Make Rich Text present in Format menu",
+      "actual": true,
+      "passed": true
+    }
+  },
+  "evidence_files": [
+    "01-initial-rich-text.png",
+    "02-after-plain-text.png",
+    "initial-state.txt",
+    "post-plaintext-state.txt",
+    "verdict.md",
+    "transcript.md",
+    "evidence/screenshot.png",
+    "evidence/metadata.txt",
+    "evidence/processes.txt"
+  ],
+  "control_surfaces_used": [
+    "AppleScript (TextEdit dictionary)",
+    "System Events (menu interaction and inspection)"
+  ],
+  "permissions": {
+    "accessibility": "ok",
+    "screen_recording": "ok"
+  }
+}
